@@ -48,9 +48,13 @@ cases must be labeled separately from paper reproductions.
 
 ## Implementation checklist
 
-Completed: steps 1 and 2. Step 2 provides `SymmetricGame`,
+Completed: steps 1–3. Step 2 provides `SymmetricGame`,
 `MultiPopulationGame`, and `ProfileSpace`, with validation and indexing tests.
-The next step is the fixation-probability calculation.
+Step 3 adds scalar `fixation_probability(payoff_advantage, *, alpha, m)` using
+stable exponential differences and explicit underflow warnings. Validation
+includes a 100-digit Decimal evaluation of the geometric sum in Eq. (8),
+neutral selection, monotonicity, and extreme floating-point inputs.
+The next step is construction of the transition matrix.
 
 | Step | Deliverable | Reference / validation |
 | --- | --- | --- |

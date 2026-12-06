@@ -61,3 +61,24 @@ Labels default to zero-based numeric strings and must be unique within each
 population. Profiles use lexicographic order, with the last player axis varying
 fastest. A symmetric game's matrix need not equal its transpose: entry `(i, j)`
 is the payoff to strategy `i` against `j`.
+
+## Fixation probabilities
+
+```python
+from alpharank import fixation_probability
+
+# Payoff advantage means mutant fitness minus resident fitness.
+neutral = fixation_probability(0.0, alpha=1.0, m=50)
+favored = fixation_probability(0.2, alpha=1.0, m=50)
+assert neutral == 1 / 50
+assert favored > neutral
+```
+
+This scalar function implements Eq. (9). Selection intensity `alpha` must be
+finite and nonnegative; population size `m` must be an integer between 2 and
+`sys.maxsize`. Zero intensity or zero advantage gives `1/m`. The example's
+parameters are illustrative, not verified paper experiment settings.
+
+Stable exponential calculations handle small and large payoff advantages.
+Probabilities too small to represent return zero with a `RuntimeWarning`;
+callers must account for this before relying on positive transition probabilities.
