@@ -122,7 +122,7 @@ for entry in result.rankings:
 # 2 ('A',) approximately 1/3
 ```
 
-`rank_game` evaluates one specified alpha; automated alpha sweeps are step 6.
+`rank_game` evaluates one specified alpha; use `sweep_alpha` to compare a grid.
 `result.stationary.probabilities` stays in original state order, while
 `result.rankings` is sorted by descending score. Each entry includes the profile
 indices, labels, score, and competition rank (for example, `1, 1, 3`). Scores
@@ -141,3 +141,41 @@ condition number, and number of strongly connected components. Multiple closed
 classes raise an error. A reducible chain with one closed class is supported
 with a warning. An ill-conditioned system also emits a warning: a small residual
 does not guarantee accurate scores in that case. Periodic chains are supported.
+
+## Alpha sweeps
+
+```python
+from alpharank import SymmetricGame, geometric_alphas, sweep_alpha
+
+game = SymmetricGame([[0, 0], [1, 0]], ("A", "B"))
+sweep = sweep_alpha(game, geometric_alphas(0.001, 10, num=40), m=10)
+print(sweep.status, sweep.selected_alpha)
+sweep.write_json("experiments/outputs/alpha_sweep/sweep.json")
+```
+
+Every alpha is evaluated, including points after an apparent plateau or numerical
+failure. Each record contains scores, ranks, marginals, solver diagnostics,
+warnings, errors, maximum score change, and whether profile ranks changed.
+Invalid inputs fail immediately; numerical failures are recorded per alpha.
+
+By default, a stable window requires four consecutive warning-free points with
+unchanged ranks and a maximum per-state score range of `1e-6` across the entire
+window. `stable_windows` contains inclusive point-index pairs and may overlap.
+Only a stable **final** window selects an alpha; early weak-selection plateaus
+cannot stop the sweep. The result status is `stable`, `not_stable`, or
+`numerical_limit` when the final window contains warnings or failures.
+Selection is a finite-grid heuristic, not proof of the infinite-alpha limit.
+If no alpha is selected, inspect the full trace and adjust the grid or numerical
+settings; the code does not silently substitute an earlier candidate.
+
+Explore the synthetic example with marimo and Plotly:
+
+```sh
+uv run --group experiments marimo edit experiments/alpha_sweep.py
+```
+
+The notebook plots scores against logarithmic alpha, marks numerical issues,
+shows diagnostics and the selection decision, and offers a save button for the
+full JSON sweep, game fixture with dependency versions, and standalone Plotly
+HTML. Artifacts go into `experiments/outputs/alpha_sweep/`. The example is a
+synthetic validation case, not a paper figure reproduction.

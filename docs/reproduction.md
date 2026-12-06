@@ -48,7 +48,7 @@ cases must be labeled separately from paper reproductions.
 
 ## Implementation checklist
 
-Completed: steps 1–5. Step 2 provides `SymmetricGame`,
+Completed: steps 1–6. Step 2 provides `SymmetricGame`,
 `MultiPopulationGame`, and `ProfileSpace`, with validation and indexing tests.
 Step 3 adds scalar `fixation_probability(payoff_advantage, *, alpha, m)` using
 stable exponential differences and explicit underflow warnings. Validation
@@ -62,7 +62,11 @@ scores, competition ranks, and per-player marginals. The dense solver checks
 closed-class uniqueness and reports conditioning and residual diagnostics.
 Tests cover analytic distributions, periodic and reducible chains, ill-conditioned
 systems, independent eigensolver agreement, ties, and marginalization.
-The next step is alpha sweeps and convergence diagnostics.
+Step 6 adds geometric alpha grids, complete sweep records and JSON export,
+score/rank stability checks, and a synthetic marimo/Plotly notebook. Selection
+requires a warning-free stable final window and is explicitly a finite-grid
+heuristic. Tests cover early plateaus, cumulative drift, rank changes, numerical
+limits, failures, and serialization. The next step is canonical paper examples.
 
 | Step | Deliverable | Reference / validation |
 | --- | --- | --- |
@@ -82,9 +86,10 @@ The next step is alpha sweeps and convergence diagnostics.
 | Notebook | Purpose | Parameters |
 | --- | --- | --- |
 | `00_environment.py` | Validate marimo, Plotly, and package setup | No scientific experiment |
+| `alpha_sweep.py` | Synthetic dominance game and numerical-limit exploration | m=10; 40 alpha points from 0.001 to chosen endpoint |
 | `01_rock_paper_scissors.py` | Standard RPS reproduction | Pending verification |
 | `02_biased_rps.py` | Biased RPS reproduction | Pending verification |
 | `03_battle_of_the_sexes.py` | Asymmetric two-population reproduction | Pending verification |
 
-Only the environment notebook is created in step 1. Use Plotly for experiment
+The environment and synthetic alpha-sweep notebooks are implemented. Use Plotly for experiment
 plots; keep all reusable numerical code in the package and assertions in tests.

@@ -159,7 +159,7 @@ def rank_game(
     Scores within tie_atol of the highest score in a tie group share a
     competition rank (1, 1, 3). Compare against the group leader to avoid
     chaining approximate ties. Scores are never rounded or averaged.
-    Alpha selection and convergence sweeps belong to the next implementation step.
+    Use sweep_alpha to compare these results across selection intensities.
     """
     tolerance = _finite_real(tie_atol, "tie_atol")
     if tolerance < 0:
