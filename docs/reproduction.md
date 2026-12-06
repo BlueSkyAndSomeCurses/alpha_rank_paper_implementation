@@ -48,6 +48,10 @@ cases must be labeled separately from paper reproductions.
 
 ## Implementation checklist
 
+Completed: steps 1 and 2. Step 2 provides `SymmetricGame`,
+`MultiPopulationGame`, and `ProfileSpace`, with validation and indexing tests.
+The next step is the fixation-probability calculation.
+
 | Step | Deliverable | Reference / validation |
 | --- | --- | --- |
 | 1 | Package, dependencies, notebook setup, specification | Import and pytest smoke checks |

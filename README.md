@@ -34,3 +34,30 @@ lines, even for short descriptions.
 
 See [the reproduction specification](docs/reproduction.md) for scope,
 notation, numerical conventions, and the implementation checklist.
+
+## Game inputs
+
+```python
+import numpy as np
+from alpharank import MultiPopulationGame, SymmetricGame
+
+rps = SymmetricGame(
+    [[0, -1, 1], [1, 0, -1], [-1, 1, 0]],
+    strategy_labels=("rock", "paper", "scissors"),
+)
+assert rps.profiles.size == 3
+
+# Both player tensors use (row strategy, column strategy) axis order.
+game = MultiPopulationGame(
+    payoffs=(np.zeros((2, 3)), np.zeros((2, 3))),
+    strategy_labels=(("A", "B"), ("X", "Y", "Z")),
+)
+assert game.profiles.encode((1, 2)) == 5
+assert game.profiles.decode(5) == (1, 2)
+```
+
+Payoffs are copied to read-only float64 arrays and must be finite real numbers.
+Labels default to zero-based numeric strings and must be unique within each
+population. Profiles use lexicographic order, with the last player axis varying
+fastest. A symmetric game's matrix need not equal its transpose: entry `(i, j)`
+is the payoff to strategy `i` against `j`.
