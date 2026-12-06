@@ -48,13 +48,16 @@ cases must be labeled separately from paper reproductions.
 
 ## Implementation checklist
 
-Completed: steps 1–3. Step 2 provides `SymmetricGame`,
+Completed: steps 1–4. Step 2 provides `SymmetricGame`,
 `MultiPopulationGame`, and `ProfileSpace`, with validation and indexing tests.
 Step 3 adds scalar `fixation_probability(payoff_advantage, *, alpha, m)` using
 stable exponential differences and explicit underflow warnings. Validation
 includes a 100-digit Decimal evaluation of the geometric sum in Eq. (8),
 neutral selection, monotonicity, and extreme floating-point inputs.
-The next step is construction of the transition matrix.
+Step 4 adds dense `transition_matrix(game, *, alpha, m)` for both game modes.
+Validation includes hand-calculated matrices, unequal strategy counts,
+unilateral-transition topology, row sums, single-state games, and underflow.
+The next step is the stationary-distribution solver and rankings.
 
 | Step | Deliverable | Reference / validation |
 | --- | --- | --- |

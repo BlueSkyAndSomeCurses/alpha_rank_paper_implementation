@@ -82,3 +82,26 @@ parameters are illustrative, not verified paper experiment settings.
 Stable exponential calculations handle small and large payoff advantages.
 Probabilities too small to represent return zero with a `RuntimeWarning`;
 callers must account for this before relying on positive transition probabilities.
+
+## Transition matrices
+
+```python
+import numpy as np
+from alpharank import SymmetricGame, transition_matrix
+
+game = SymmetricGame([[0, 0], [1, 0]])
+C = transition_matrix(game, alpha=np.log(2), m=2)
+np.testing.assert_allclose(C, [[1 / 3, 2 / 3], [1 / 3, 2 / 3]])
+```
+
+Rows are source states and columns are destination states, ordered by
+`game.profiles`. The same function accepts `MultiPopulationGame`; transitions
+then change exactly one player's strategy, using that player's payoff change.
+Each possible unilateral mutation receives equal weight, including when players
+have different numbers of strategies. Diagonal entries contain the remaining
+probability, and a single-state game returns `[[1.0]]`.
+
+Matrices are dense float64 arrays and require quadratic storage in the number
+of states. Underflow warnings propagate, including underflow caused by mutation
+weighting. Payoff differences outside the finite float64 range raise an error.
+Stationary distributions and rankings will be implemented in step 5.
