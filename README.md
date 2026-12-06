@@ -179,3 +179,29 @@ shows diagnostics and the selection decision, and offers a save button for the
 full JSON sweep, game fixture with dependency versions, and standalone Plotly
 HTML. Artifacts go into `experiments/outputs/alpha_sweep/`. The example is a
 synthetic validation case, not a paper figure reproduction.
+
+## Canonical paper reproductions
+
+Run all three canonical examples and validate their outputs from the repository root:
+
+```sh
+uv run --group experiments python -m experiments.reproduce_canonical
+```
+
+Artifacts are written under `experiments/outputs/canonical/`: complete sweeps,
+independent high-precision reference scores, ranking comparisons, diagnostics,
+input manifests, and standalone Plotly HTML. The command exits with an error if
+the paper-table comparison or float64/reference agreement fails.
+
+Open the individual marimo notebooks:
+
+```sh
+uv run --group experiments marimo edit experiments/01_rock_paper_scissors.py
+uv run --group experiments marimo edit experiments/02_biased_rps.py
+uv run --group experiments marimo edit experiments/03_battle_of_the_sexes.py
+```
+
+See [the canonical reproduction report](docs/canonical-results.md) for verified
+parameters, numerical results, and the distinction between rounded paper tables
+and finite-alpha rankings. These reproduce score sweeps and ranking tables;
+response-graph diagrams remain part of step 8.

@@ -1,0 +1,43 @@
+{
+  "paper": "https://arxiv.org/pdf/1903.01373v4",
+  "m": 50,
+  "grid_policy": "31 geometric points per decade; sampling density is a project choice, not specified in the paper",
+  "cases": {
+    "rock_paper_scissors": {
+      "title": "Rock-Paper-Scissors",
+      "mode": "symmetric",
+      "payoffs": [[0, -1, 1], [1, 0, -1], [-1, 1, 0]],
+      "labels": ["R", "P", "S"],
+      "source": "Figure 3a payoff table; section 3.2.1; Figure 6b/c",
+      "alpha_start": 0.0001,
+      "alpha_stop": 100,
+      "num": 181,
+      "paper_display_scores": [0.33, 0.33, 0.33],
+      "paper_display_ranks": [1, 1, 1]
+    },
+    "biased_rps": {
+      "title": "Biased Rock-Paper-Scissors",
+      "mode": "symmetric",
+      "payoffs": [[0, -0.5, 1], [0.5, 0, -0.1], [-1, 0.1, 0]],
+      "labels": ["R", "P", "S"],
+      "source": "Figure 7a payoff table; section 3.2.2; Figure 7c/d",
+      "alpha_start": 0.0001,
+      "alpha_stop": 100,
+      "num": 181,
+      "paper_display_scores": [0.33, 0.33, 0.33],
+      "paper_display_ranks": [1, 1, 1]
+    },
+    "battle_of_the_sexes": {
+      "title": "Battle of the Sexes",
+      "mode": "multi_population",
+      "payoffs": [[[3, 0], [0, 2]], [[2, 0], [0, 3]]],
+      "labels": [["O", "M"], ["O", "M"]],
+      "source": "Figure 3b payoff table; section 3.2.3; Figure 8b/c",
+      "alpha_start": 0.0001,
+      "alpha_stop": 0.1,
+      "num": 91,
+      "paper_display_scores": [0.5, 0, 0, 0.5],
+      "paper_display_ranks": [1, 2, 2, 1]
+    }
+  }
+}

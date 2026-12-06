@@ -41,14 +41,15 @@ These are proposed project tolerances, not values claimed from the paper:
 
 Before implementing each paper experiment, transcribe and verify its payoff
 table, strategy order, population size `m`, alpha grid, and figure reference.
-Those values are intentionally **pending verification**, not guessed defaults.
+Canonical values are now verified in `experiments/fixtures/canonical.json`;
+parameters for remaining empirical experiments are pending verification.
 Record random seeds where sampling is used, solver settings, dependency versions,
 data provenance, and output paths with each experiment. Synthetic validation
 cases must be labeled separately from paper reproductions.
 
 ## Implementation checklist
 
-Completed: steps 1–6. Step 2 provides `SymmetricGame`,
+Completed: steps 1–7. Step 2 provides `SymmetricGame`,
 `MultiPopulationGame`, and `ProfileSpace`, with validation and indexing tests.
 Step 3 adds scalar `fixation_probability(payoff_advantage, *, alpha, m)` using
 stable exponential differences and explicit underflow warnings. Validation
@@ -66,7 +67,11 @@ Step 6 adds geometric alpha grids, complete sweep records and JSON export,
 score/rank stability checks, and a synthetic marimo/Plotly notebook. Selection
 requires a warning-free stable final window and is explicitly a finite-grid
 heuristic. Tests cover early plateaus, cumulative drift, rank changes, numerical
-limits, failures, and serialization. The next step is canonical paper examples.
+limits, failures, and serialization.
+Step 7 adds verified canonical fixtures, three marimo/Plotly notebooks, a batch
+artifact runner, and a Decimal spanning-tree reference independent of production
+solvers. See [canonical results](canonical-results.md) for comparisons and limits.
+The next step is response-graph analysis and sparse computation.
 
 | Step | Deliverable | Reference / validation |
 | --- | --- | --- |
@@ -87,9 +92,11 @@ limits, failures, and serialization. The next step is canonical paper examples.
 | --- | --- | --- |
 | `00_environment.py` | Validate marimo, Plotly, and package setup | No scientific experiment |
 | `alpha_sweep.py` | Synthetic dominance game and numerical-limit exploration | m=10; 40 alpha points from 0.001 to chosen endpoint |
-| `01_rock_paper_scissors.py` | Standard RPS reproduction | Pending verification |
-| `02_biased_rps.py` | Biased RPS reproduction | Pending verification |
-| `03_battle_of_the_sexes.py` | Asymmetric two-population reproduction | Pending verification |
+| `01_rock_paper_scissors.py` | Standard RPS reproduction | m=50; alpha 1e-4 to 100; 181 points |
+| `02_biased_rps.py` | Biased RPS reproduction | m=50; alpha 1e-4 to 100; 181 points |
+| `03_battle_of_the_sexes.py` | Asymmetric two-population reproduction | m=50; alpha 1e-4 to 0.1; 91 points |
 
-The environment and synthetic alpha-sweep notebooks are implemented. Use Plotly for experiment
+All notebooks listed above are implemented. Canonical sampling density is our
+choice; population size, payoffs, and plotted alpha ranges are verified against
+the paper. Use Plotly for experiment
 plots; keep all reusable numerical code in the package and assertions in tests.
