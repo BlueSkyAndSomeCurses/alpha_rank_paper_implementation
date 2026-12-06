@@ -104,4 +104,40 @@ probability, and a single-state game returns `[[1.0]]`.
 Matrices are dense float64 arrays and require quadratic storage in the number
 of states. Underflow warnings propagate, including underflow caused by mutation
 weighting. Payoff differences outside the finite float64 range raise an error.
-Stationary distributions and rankings will be implemented in step 5.
+
+## Stationary distributions and rankings
+
+```python
+import numpy as np
+from alpharank import SymmetricGame, rank_game, stationary_distribution
+
+stationary = stationary_distribution([[0.8, 0.2], [0.3, 0.7]])
+np.testing.assert_allclose(stationary.probabilities, [0.6, 0.4])
+
+game = SymmetricGame([[0, 0], [1, 0]], ("A", "B"))
+result = rank_game(game, alpha=np.log(2), m=2)
+for entry in result.rankings:
+    print(entry.rank, entry.labels, entry.score)
+# 1 ('B',) approximately 2/3
+# 2 ('A',) approximately 1/3
+```
+
+`rank_game` evaluates one specified alpha; automated alpha sweeps are step 6.
+`result.stationary.probabilities` stays in original state order, while
+`result.rankings` is sorted by descending score. Each entry includes the profile
+indices, labels, score, and competition rank (for example, `1, 1, 3`). Scores
+within `tie_atol` of a tie group's highest score share a rank; the default is
+`1e-10`. Scores are not rounded, and approximate ties do not chain together.
+
+For multi-population games, the ranking remains over joint profiles.
+`result.marginals[k]` sums out other players and follows
+`result.marginal_labels[k]`; these are summaries, not independently computed
+rankings. Returned probability arrays are read-only.
+
+The dense solver validates stochasticity and uniqueness before solving the
+normalized balance equations. Diagnostics report the stationary residual,
+normalization error, minimum probability, clipped negative roundoff mass,
+condition number, and number of strongly connected components. Multiple closed
+classes raise an error. A reducible chain with one closed class is supported
+with a warning. An ill-conditioned system also emits a warning: a small residual
+does not guarantee accurate scores in that case. Periodic chains are supported.

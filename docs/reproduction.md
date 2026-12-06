@@ -48,7 +48,7 @@ cases must be labeled separately from paper reproductions.
 
 ## Implementation checklist
 
-Completed: steps 1–4. Step 2 provides `SymmetricGame`,
+Completed: steps 1–5. Step 2 provides `SymmetricGame`,
 `MultiPopulationGame`, and `ProfileSpace`, with validation and indexing tests.
 Step 3 adds scalar `fixation_probability(payoff_advantage, *, alpha, m)` using
 stable exponential differences and explicit underflow warnings. Validation
@@ -57,7 +57,12 @@ neutral selection, monotonicity, and extreme floating-point inputs.
 Step 4 adds dense `transition_matrix(game, *, alpha, m)` for both game modes.
 Validation includes hand-calculated matrices, unequal strategy counts,
 unilateral-transition topology, row sums, single-state games, and underflow.
-The next step is the stationary-distribution solver and rankings.
+Step 5 adds `stationary_distribution` and `rank_game`, with labeled joint-profile
+scores, competition ranks, and per-player marginals. The dense solver checks
+closed-class uniqueness and reports conditioning and residual diagnostics.
+Tests cover analytic distributions, periodic and reducible chains, ill-conditioned
+systems, independent eigensolver agreement, ties, and marginalization.
+The next step is alpha sweeps and convergence diagnostics.
 
 | Step | Deliverable | Reference / validation |
 | --- | --- | --- |
