@@ -7,7 +7,7 @@ import math
 import numpy as np
 import pytest
 
-from alpharank import SymmetricGame
+from alpharank import SymmetricGame, sweep_alpha
 from experiments.canonical import load_case, run_case, tree_reference
 
 
@@ -52,6 +52,15 @@ def test_reference_precision_crosscheck(canonical_run):
     for i in (0, len(run.sweep.points) // 2, len(run.sweep.points) - 1):
         higher_precision = tree_reference(run.game, run.sweep.points[i].alpha, 50, precision=160)
         np.testing.assert_allclose(higher_precision, run.reference[i], atol=1e-15, rtol=0)
+
+
+def test_sparse_canonical_sweep_matches_reference(canonical_run):
+    run = canonical_run
+    sparse = sweep_alpha(run.game, [point.alpha for point in run.sweep.points], m=50, sparse=True)
+    assert sparse.status == run.sweep.status
+    assert all(point.error is None for point in sparse.points)
+    for point, reference in zip(sparse.points, run.reference):
+        np.testing.assert_allclose(point.result.stationary.probabilities, reference, atol=1e-10, rtol=1e-8)
 
 
 def test_paper_behaviors_and_honest_sweep_status(canonical_run):

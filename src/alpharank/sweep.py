@@ -55,6 +55,7 @@ class SweepResult:
     score_atol: float
     tie_atol: float
     stable_points: int
+    sparse: bool = False
 
     @property
     def selected_alpha(self) -> float | None:
@@ -134,6 +135,7 @@ def sweep_alpha(
     score_atol: float = 1e-6,
     tie_atol: float = 1e-10,
     stable_points: int = 4,
+    sparse: bool = False,
 ) -> SweepResult:
     """
     Evaluate the entire increasing alpha grid, without stopping at an early plateau.
@@ -146,9 +148,12 @@ def sweep_alpha(
     Invalid input fails immediately. Numerical failures at an alpha are recorded
     and the sweep continues. Status is stable, numerical_limit (an unreliable
     final window), or not_stable. No status proves asymptotic convergence.
+    sparse=True uses CSR matrices and sparse LU for each point.
     """
     if not isinstance(game, (SymmetricGame, MultiPopulationGame)):
         raise TypeError("game must be a SymmetricGame or MultiPopulationGame")
+    if not isinstance(sparse, bool):
+        raise ValueError("sparse must be a boolean")
     fixation_probability(0, alpha=0, m=m)
     score_atol = _finite_real(score_atol, "score_atol")
     tie_atol = _finite_real(tie_atol, "tie_atol")
@@ -169,7 +174,7 @@ def sweep_alpha(
         with warnings.catch_warnings(record=True) as captured:
             warnings.simplefilter("always")
             try:
-                result = rank_game(game, alpha=alpha, m=m, tie_atol=tie_atol)
+                result = rank_game(game, alpha=alpha, m=m, tie_atol=tie_atol, sparse=sparse)
             except (ValueError, ArithmeticError, np.linalg.LinAlgError) as exc:
                 error = f"{type(exc).__name__}: {exc}"
         messages = tuple(dict.fromkeys(str(item.message) for item in captured))
@@ -191,4 +196,4 @@ def sweep_alpha(
     status = "stable" if selected is not None else (
         "numerical_limit" if any(not point.reliable for point in points[-stable_points:]) else "not_stable"
     )
-    return SweepResult(tuple(points), tuple(windows), selected, status, int(m), score_atol, tie_atol, stable_points)
+    return SweepResult(tuple(points), tuple(windows), selected, status, int(m), score_atol, tie_atol, stable_points, sparse)

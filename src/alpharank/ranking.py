@@ -7,11 +7,12 @@ import warnings
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
-from scipy.sparse import csr_matrix
-from scipy.sparse.csgraph import connected_components
+from scipy.sparse import csr_matrix, issparse
+from scipy.sparse.linalg import LinearOperator, onenormest, splu
 
 from alpharank.fixation import _finite_real
 from alpharank.games import MultiPopulationGame, SymmetricGame
+from alpharank.graphs import graph_components
 from alpharank.transitions import transition_matrix
 
 
@@ -27,6 +28,9 @@ class SolverDiagnostics:
     condition_number: float
     strongly_connected_components: int
     clipped_negative_mass: float
+    solver: str = "dense"
+    condition_norm: str = "2"
+    factor_nnz: int | None = None
 
 
 @dataclass(frozen=True, eq=False)
@@ -66,9 +70,9 @@ class RankingResult:
     marginal_labels: tuple[tuple[str, ...], ...]
 
 
-def stationary_distribution(matrix: ArrayLike) -> StationaryResult:
+def stationary_distribution(matrix: ArrayLike | csr_matrix) -> StationaryResult:
     """
-    Solve C.T @ pi = pi with sum(pi) = 1 for a dense row-stochastic matrix.
+    Solve C.T @ pi = pi with sum(pi) = 1 for a dense or sparse stochastic matrix.
 
     Reject invalid matrices and chains with multiple closed communicating
     classes, whose stationary distribution is not unique. A reducible chain
@@ -79,26 +83,36 @@ def stationary_distribution(matrix: ArrayLike) -> StationaryResult:
     with normalization and solve directly. Warn if its condition number exceeds
     1e12; a small residual alone does not establish accuracy in that case.
     Clip negative roundoff only within 1e-12 and require final L1 residual <=1e-10.
+
+    Sparse inputs use sparse LU without a dense conversion. Their diagnostics
+    report an estimated 1-norm condition number (a lower bound), rather than the
+    dense solver's 2-norm condition number. Sparse LU can introduce substantial
+    fill-in; factor_nnz reports combined nonzeros in L and U.
     """
-    raw = np.asarray(matrix)
-    if raw.dtype.kind not in "iuf":
-        raise ValueError("matrix must contain real numbers")
-    chain = np.array(raw, dtype=np.float64, copy=True)
-    if chain.ndim != 2 or chain.shape[0] != chain.shape[1] or not chain.size:
+    sparse = issparse(matrix)
+    if sparse:
+        if matrix.dtype.kind not in "iuf":
+            raise ValueError("matrix must contain real numbers")
+        chain = csr_matrix(matrix, dtype=np.float64, copy=True)
+        chain.sum_duplicates()
+        chain.eliminate_zeros()
+        values = chain.data
+    else:
+        raw = np.asarray(matrix)
+        if raw.dtype.kind not in "iuf":
+            raise ValueError("matrix must contain real numbers")
+        chain = np.array(raw, dtype=np.float64, copy=True)
+        values = chain
+    if chain.ndim != 2 or chain.shape[0] != chain.shape[1] or chain.shape[0] == 0:
         raise ValueError("matrix must be nonempty and square")
-    if not np.isfinite(chain).all() or (chain < 0).any() or (chain > 1).any():
+    if not np.isfinite(values).all() or (values < 0).any() or (values > 1).any():
         raise ValueError("matrix entries must be finite probabilities in [0, 1]")
     if not np.allclose(chain.sum(axis=1), 1, atol=1e-12, rtol=0):
         raise ValueError("matrix rows must sum to one")
 
-    component_count, labels = connected_components(
-        csr_matrix(chain > 0), directed=True, connection="strong"
-    )
-    closed = np.ones(component_count, dtype=bool)
-    sources, targets = np.nonzero(chain)
-    exits = labels[sources] != labels[targets]
-    closed[labels[sources[exits]]] = False
-    if np.count_nonzero(closed) != 1:
+    components = graph_components(chain)
+    component_count = len(components.components)
+    if len(components.sinks) != 1:
         raise ValueError("stationary distribution is not unique: multiple closed classes")
     if component_count > 1:
         warnings.warn(
@@ -108,20 +122,41 @@ def stationary_distribution(matrix: ArrayLike) -> StationaryResult:
         )
 
     balance = chain.copy()
-    np.fill_diagonal(balance, 0)
-    np.fill_diagonal(balance, -balance.sum(axis=1))
-    system = balance.T.copy()
-    system[-1] = 1
-    rhs = np.zeros(len(chain))
+    factor_nnz = None
+    if sparse:
+        balance.setdiag(0)
+        balance.eliminate_zeros()
+        balance.setdiag(-np.asarray(balance.sum(axis=1)).ravel())
+        system = balance.T.tolil()
+        system[-1, :] = np.ones(chain.shape[0])
+        system = system.tocsc()
+        system.eliminate_zeros()
+        try:
+            factor = splu(system)
+        except RuntimeError as exc:
+            raise np.linalg.LinAlgError("sparse stationary system is singular") from exc
+        inverse = LinearOperator(
+            system.shape, matvec=factor.solve,
+            rmatvec=lambda vector: factor.solve(vector, trans="T"), dtype=np.float64,
+        )
+        norm = float(abs(system).sum(axis=0).max())
+        condition = norm * float(onenormest(inverse, t=1))
+        factor_nnz = int(factor.L.nnz + factor.U.nnz)
+    else:
+        np.fill_diagonal(balance, 0)
+        np.fill_diagonal(balance, -balance.sum(axis=1))
+        system = balance.T.copy()
+        system[-1] = 1
+        condition = float(np.linalg.cond(system))
+    rhs = np.zeros(chain.shape[0])
     rhs[-1] = 1
-    condition = float(np.linalg.cond(system))
     if not np.isfinite(condition) or condition > 1e12:
         warnings.warn(
             "Stationary system is ill-conditioned; small residuals do not guarantee accurate scores.",
             RuntimeWarning,
             stacklevel=2,
         )
-    probabilities = np.linalg.solve(system, rhs)
+    probabilities = factor.solve(rhs) if sparse else np.linalg.solve(system, rhs)
     if not np.isfinite(probabilities).all() or probabilities.min() < -1e-12:
         raise ArithmeticError("stationary solver returned invalid probabilities")
     clipped_mass = float(-probabilities[probabilities < 0].sum())
@@ -140,6 +175,9 @@ def stationary_distribution(matrix: ArrayLike) -> StationaryResult:
         condition_number=condition,
         strongly_connected_components=int(component_count),
         clipped_negative_mass=clipped_mass,
+        solver="sparse_lu" if sparse else "dense",
+        condition_norm="1-estimate" if sparse else "2",
+        factor_nnz=factor_nnz,
     )
     probabilities.setflags(write=False)
     return StationaryResult(probabilities, diagnostics)
@@ -151,6 +189,7 @@ def rank_game(
     alpha: float,
     m: int,
     tie_atol: float = 1e-10,
+    sparse: bool = False,
 ) -> RankingResult:
     """
     Rank strategies or joint profiles at a specified finite selection intensity.
@@ -160,11 +199,12 @@ def rank_game(
     competition rank (1, 1, 3). Compare against the group leader to avoid
     chaining approximate ties. Scores are never rounded or averaged.
     Use sweep_alpha to compare these results across selection intensities.
+    sparse=True uses CSR construction and sparse LU stationary solving.
     """
     tolerance = _finite_real(tie_atol, "tie_atol")
     if tolerance < 0:
         raise ValueError("tie_atol must be nonnegative")
-    stationary = stationary_distribution(transition_matrix(game, alpha=alpha, m=m))
+    stationary = stationary_distribution(transition_matrix(game, alpha=alpha, m=m, sparse=sparse))
     scores = stationary.probabilities
     labels = (
         (game.strategy_labels,) if isinstance(game, SymmetricGame) else game.strategy_labels

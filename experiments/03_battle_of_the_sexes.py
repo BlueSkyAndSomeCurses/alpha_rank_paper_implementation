@@ -20,7 +20,8 @@ def _():
     import marimo as mo
     from experiments.canonical import run_case
     from experiments.canonical_artifacts import diagnostics_rows, score_figure, write_artifacts
-    return Path, diagnostics_rows, mo, run_case, score_figure, write_artifacts
+    from experiments.graph_figures import response_figure
+    return Path, diagnostics_rows, mo, response_figure, run_case, score_figure, write_artifacts
 
 
 @app.cell
@@ -67,6 +68,12 @@ def _(run, score_figure):
 @app.cell
 def _(mo, run):
     mo.ui.table(run.comparison)
+    return
+
+
+@app.cell
+def _(response_figure, run):
+    response_figure(run.game, title="Weak-response graph · sink components highlighted")
     return
 
 

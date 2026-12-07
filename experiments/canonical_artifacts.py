@@ -12,6 +12,8 @@ import platform
 import plotly.graph_objects as go
 
 from experiments.canonical import CanonicalRun, FIXTURE_PATH
+from experiments.graph_figures import response_figure
+from alpharank import graph_components, response_graph
 
 
 def score_figure(run: CanonicalRun) -> go.Figure:
@@ -102,4 +104,14 @@ def write_artifacts(run: CanonicalRun, output_root: str | Path) -> Path:
         for point, scores in zip(run.sweep.points, run.reference):
             writer.writerow([point.alpha, *scores])
     score_figure(run).write_html(output / "scores.html", include_plotlyjs=True)
+    adjacency = response_graph(run.game)
+    components = graph_components(adjacency)
+    (output / "response_graph.json").write_text(json.dumps({
+        "edges": list(zip(*(axis.tolist() for axis in adjacency.nonzero()))),
+        "components": components.components, "sink_components": components.sinks,
+        "semantics": "weak payoff improvements, not finite-alpha transition probabilities",
+    }, indent=2) + "\n")
+    response_figure(run.game, title=f"{run.config['title']} · weak-response graph").write_html(
+        output / "response_graph.html", include_plotlyjs=True,
+    )
     return output
