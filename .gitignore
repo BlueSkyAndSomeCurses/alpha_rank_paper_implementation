@@ -8,3 +8,5 @@ dist/
 .DS_Store
 experiments/__marimo__/
 experiments/outputs/
+paper_review/main.*
+!paper_review/main.tex
