@@ -5,9 +5,16 @@
   "scripts": {
     "check": "node src/check.js",
     "pvp": "node src/run.js pvp",
-    "hunt": "node src/run.js hunt"
+    "hunt": "node src/run.js hunt",
+    "demo:assets": "node demo/assets.js",
+    "demo:record": "node demo/record.js",
+    "demo:render": "node demo/render.js"
   },
   "dependencies": {
     "mineflayer": "4.39.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "three": "0.187.0"
   }
 }

@@ -26,6 +26,22 @@ The server has no login checks, so it listens on 127.0.0.1 only (port 25665, or
 25666 for the checks). Do not expose it. Each start deletes and recreates
 `runtime/server/world`.
 
+## Demo videos
+
+`demo/` films eight matchups. It plays new matches on the server, records every tick, and
+renders them in 3D with the game's textures. The picture is a reconstruction, not a
+capture of the Minecraft client. Each clip shows the matchup's most common tournament
+outcome; `demo/clips.js` lists the clips and the outcome each must show.
+
+Rendering needs ffmpeg. After the setup above:
+
+```sh
+npx playwright-core install chromium-headless-shell
+npm run demo:assets   # textures from the official client, into ./runtime
+npm run demo:record
+npm run demo:render   # MP4 files in ../experiments/outputs/minecraft/videos
+```
+
 ## Code
 
 | File | Purpose |
