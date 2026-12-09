@@ -1,0 +1,13 @@
+{
+  "name": "alpharank-minecraft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node src/check.js",
+    "pvp": "node src/run.js pvp",
+    "hunt": "node src/run.js hunt"
+  },
+  "dependencies": {
+    "mineflayer": "4.39.0"
+  }
+}

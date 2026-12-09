@@ -8,3 +8,5 @@ dist/
 .DS_Store
 experiments/__marimo__/
 experiments/outputs/
+minecraft/node_modules/
+minecraft/runtime/
