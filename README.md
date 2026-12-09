@@ -1,8 +1,9 @@
 # Alpha-Rank paper implementation
 
 Reimplementation of [Alpha-Rank: Multi-Agent Evaluation by Evolution](https://arxiv.org/abs/1903.01373v4)
-(Omidshafiei et al., 2019). The implementation is being built incrementally;
-the ranking algorithm is not implemented yet.
+(Omidshafiei et al., 2019). It ranks strategies in symmetric and multi-population
+games, and reproduces the paper's canonical examples and five of its six empirical
+metagames.
 
 ## Setup
 
@@ -203,5 +204,60 @@ uv run --group experiments marimo edit experiments/03_battle_of_the_sexes.py
 
 See [the canonical reproduction report](docs/canonical-results.md) for verified
 parameters, numerical results, and the distinction between rounded paper tables
-and finite-alpha rankings. These reproduce score sweeps and ranking tables;
-response-graph diagrams remain part of step 8.
+and finite-alpha rankings. Each case also saves its response graph.
+
+## Response graphs and sparse computation
+
+```python
+from alpharank import SymmetricGame, graph_components, rank_game, response_graph
+
+rps = SymmetricGame([[0, -1, 1], [1, 0, -1], [-1, 1, 0]])
+graph = response_graph(rps)
+assert graph_components(graph).sinks == ((0, 1, 2),)
+result = rank_game(rps, alpha=0.1, m=50, sparse=True)
+```
+
+`response_graph` returns a CSR matrix with an edge for each unilateral deviation
+that does not lower the deviating player's payoff. Exact ties give edges in both
+directions. `graph_components` lists strongly connected components and the sinks
+among them. These edges compare payoffs; they are not transition probabilities.
+
+Pass `sparse=True` to `transition_matrix`, `rank_game`, or `sweep_alpha` to use CSR
+storage and sparse LU. The matrix stays small, but LU factors fill in: in the
+benchmark, 1024 states need 139 KB for the matrix and 743,169 factor nonzeros.
+
+```sh
+uv run --group experiments python -m experiments.benchmark_scaling
+uv run --group experiments marimo edit experiments/04_sparse_scaling.py
+```
+
+## Empirical paper reproductions
+
+```sh
+uv run --group experiments python -m experiments.reproduce_empirical
+```
+
+This reproduces AlphaGo, MuJoCo soccer, 3- and 4-player Kuhn poker, and Leduc poker.
+All displayed scores and ranks match the paper, and sweep curves agree within
+`1e-7`. AlphaZero chess is missing because its payoff table is not public.
+
+Open the notebooks with `marimo edit`: `05_alphago.py`, `06_mujoco_soccer.py`,
+`07_kuhn_poker.py`, and `08_leduc_poker.py`. See
+[the empirical reproduction report](docs/empirical-results.md) for data sources,
+inferred conventions, and evidence that the Kuhn rankings depend strongly on
+payoff sampling noise.
+
+## Minecraft extension
+
+Beyond the paper, Alpha-Rank ranks scripted bots that played on a real Minecraft server:
+1,440 PvP duels and 1,120 cooperative hunts. The matches are recorded, so the analysis
+does not need Minecraft:
+
+```sh
+uv run --group experiments python -m experiments.evaluate_minecraft
+uv run --group experiments marimo edit experiments/09_minecraft.py
+```
+
+A shield-based fighter wins the PvP ranking, and hunting together wins the cooperative
+one. See [the Minecraft results](docs/minecraft-results.md) for rules, uncertainty, and
+limitations, and [the Minecraft guide](minecraft/README.md) to play new matches.

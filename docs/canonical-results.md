@@ -11,8 +11,8 @@ are stored in `experiments/fixtures/canonical.json`.
 The paper does not specify the exact sampling grid in these sections. We use
 30 geometric intervals per decade, including both endpoints: 181 points for
 each RPS case and 91 for Battle of the Sexes. No payoff normalization is applied.
-All runs are deterministic. These outputs do not reproduce the response-graph
-panels, which are reserved for step 8.
+All runs are deterministic. Response graphs show the direction of weak payoff
+improvements; they omit the fixation-rate labels in the paper's dynamics panels.
 
 ## Running and inspecting
 
@@ -23,8 +23,8 @@ uv run pytest
 ```
 
 Each case writes `sweep.json`, `reference.csv`, `comparison.json`,
-`diagnostics.json`, `summary.json`, `manifest.json`, and `scores.html` under
-`experiments/outputs/canonical/`. The manifest records inputs, fixture checksum,
+`diagnostics.json`, `summary.json`, `manifest.json`, `scores.html`, and
+`response_graph.json`/`.html` under `experiments/outputs/canonical/`. The manifest records inputs, fixture checksum,
 Python and dependency versions, and numerical settings. The marimo notebooks
 provide the same plots and comparisons with a save button.
 

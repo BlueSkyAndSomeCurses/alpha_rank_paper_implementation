@@ -1,0 +1,79 @@
+{
+  "paper": "https://arxiv.org/pdf/1903.01373v4",
+  "m": 50,
+  "m_note": "Section 3.2 states m=50 for the canonical examples; section 3.4 does not restate it, but the plotted curves match m=50",
+  "cases": {
+    "alphago": {
+      "title": "AlphaGo",
+      "mode": "symmetric",
+      "result_source": "Section 3.4.1; Figure 9",
+      "data_source": "Silver et al. 2016, Extended Data Table 9, https://doi.org/10.1038/nature16961",
+      "transform": "payoff[i][j] = table[j][i] / 100: printed entries are the column program's win rate against the row program. The self-play diagonal is 0.5 and never affects transitions",
+      "labels": ["AG(rvp)", "AG(vp)", "AG(rp)", "AG(rv)", "AG(r)", "AG(v)", "AG(p)"],
+      "table": [
+        [null, 1, 5, 0, 0, 0, 0],
+        [99, null, 61, 35, 6, 0, 1],
+        [95, 39, null, 13, 0, 0, 4],
+        [100, 65, 87, null, 0, 29, 48],
+        [100, 94, 100, 100, null, 78, 78],
+        [100, 100, 100, 71, 22, null, 30],
+        [100, 99, 96, 52, 22, 70, null]
+      ],
+      "paper_table": [["AG(rvp)", 1, 1.0], ["AG(vp)", 2, 0.0], ["AG(rp)", 2, 0.0], ["AG(rv)", 2, 0.0], ["AG(r)", 2, 0.0], ["AG(v)", 2, 0.0], ["AG(p)", 2, 0.0]]
+    },
+    "mujoco_soccer": {
+      "title": "MuJoCo soccer",
+      "mode": "symmetric",
+      "result_source": "Section 3.4.3; Figures 12 and 13",
+      "data_source": "OpenSpiel, Apache-2.0, https://github.com/google-deepmind/open_spiel/blob/4956843d7375e29a4c986425c66f897d7ac15340/open_spiel/data/paper_data/response_graph_ucb/soccer.txt; agents from Liu et al. 2019, https://arxiv.org/abs/1902.07151",
+      "data_sha256": "b8e24989add98f4e494fb383d2e4ffaeac7db5f43324b290497395f7cdf66726",
+      "transform": "payoff = 2 * win_rate - 1. Not stated in the paper; inferred because raw win rates do not match the plotted curves",
+      "label_note": "The data file has no labels. C, A, B, G, J, F, D, E were matched through their plotted curves; H and I through the I to H arrow in Figure 12a",
+      "labels": ["D", "A", "E", "F", "G", "H", "I", "J", "B", "C"],
+      "table": [
+        [0.5, 0.43674757, 0.69055965, 0.49474962, 0.3813061, 0.586681085, 0.56436432, 0.48772534, 0.25441076500000004, 0.42663501],
+        [0.56325243, 0.5, 0.61653773, 0.519036785, 0.513208415, 0.52942693, 0.603194155, 0.42515021, 0.55859358, 0.36845996000000003],
+        [0.30944035000000003, 0.38346227, 0.5, 0.37625489, 0.378278785, 0.31441494999999997, 0.394036705, 0.226117615, 0.41710054, 0.18192025],
+        [0.50525038, 0.480963215, 0.62374511, 0.5, 0.49604514, 0.513115545, 0.5810390599999999, 0.388281025, 0.551687915, 0.341903285],
+        [0.6186939, 0.486791585, 0.621721215, 0.50395486, 0.5, 0.60132595, 0.662094315, 0.509675445, 0.541264515, 0.443436],
+        [0.413318915, 0.47057307, 0.68558505, 0.486884455, 0.39867405, 0.5, 0.528297595, 0.314835205, 0.236357765, 0.395189255],
+        [0.43563567999999997, 0.396805845, 0.605963295, 0.41896094, 0.337905685, 0.471702405, 0.5, 0.32365309, 0.19109873, 0.36385334999999996],
+        [0.51227466, 0.57484979, 0.7738823850000001, 0.611718975, 0.490324555, 0.6851647949999999, 0.67634691, 0.5, 0.3202539, 0.413678475],
+        [0.745589235, 0.44140642, 0.58289946, 0.44831208499999997, 0.458735485, 0.7636422350000001, 0.80890127, 0.6797461, 0.5, 0.70745561],
+        [0.57336499, 0.63154004, 0.81807975, 0.658096715, 0.5565640000000001, 0.604810745, 0.63614665, 0.586321525, 0.29254439, 0.5]
+      ],
+      "paper_cycles": ["JGACBF", "JGCBF", "GAJCB", "AJCBF"],
+      "paper_table": [["C", 1, 0.42], ["A", 2, 0.17], ["B", 3, 0.16], ["G", 4, 0.14], ["J", 5, 0.07], ["F", 6, 0.04], ["D", 7, 0.0], ["E", 7, 0.0]]
+    },
+    "kuhn_poker_3p": {
+      "title": "Kuhn poker, 3 players",
+      "mode": "kuhn",
+      "players": 3,
+      "result_source": "Section 3.4.4; Figure 14",
+      "data_source": "Regenerated with OpenSpiel; see kuhn_metagames.json",
+      "transform": "payoff = episode total / 100",
+      "paper_table": [["(2,3,3)", 1, 0.22], ["(3,3,3)", 2, 0.14], ["(3,2,3)", 3, 0.12], ["(2,2,3)", 4, 0.09], ["(3,1,3)", 5, 0.08], ["(2,1,3)", 6, 0.05], ["(1,2,3)", 7, 0.04], ["(2,3,1)", 8, 0.02], ["(2,3,2)", 9, 0.02], ["(3,1,1)", 10, 0.02], ["(3,3,2)", 11, 0.02], ["(3,3,1)", 12, 0.02]]
+    },
+    "kuhn_poker_4p": {
+      "title": "Kuhn poker, 4 players",
+      "mode": "kuhn",
+      "players": 4,
+      "result_source": "Section 3.4.4; Figure 15",
+      "data_source": "Regenerated with OpenSpiel; see kuhn_metagames.json",
+      "transform": "payoff = episode total / 100",
+      "paper_table": [["(3,3,3,2)", 1, 0.08], ["(2,3,3,1)", 2, 0.07], ["(2,3,3,2)", 3, 0.07], ["(3,3,3,1)", 4, 0.06], ["(3,3,3,3)", 5, 0.06], ["(3,2,3,3)", 6, 0.05], ["(2,3,2,1)", 7, 0.04], ["(2,3,2,2)", 8, 0.04], ["(2,2,3,1)", 9, 0.04], ["(2,2,3,3)", 10, 0.03], ["(2,2,2,1)", 11, 0.03], ["(2,2,2,2)", 12, 0.03]]
+    },
+    "leduc_poker": {
+      "title": "Leduc poker (PSRO)",
+      "mode": "multi_population",
+      "result_source": "Section 3.4.5; Figure 16",
+      "data_source": "Tuyls et al. 2018, asymmetric PSRO meta game table, https://arxiv.org/abs/1803.06376",
+      "transform": "none; strategies A, B, C and D, E, F are renamed 0, 1, 2 for each player",
+      "payoffs": [
+        [[-2.26, -2.06, -1.65], [-4.77, -4.02, -5.96], [-2.71, -2.52, -6.10]],
+        [[0.02, -1.72, -1.43], [-0.13, -3.54, -2.30], [-1.77, -2.94, 1.06]]
+      ],
+      "paper_table": [["(0,0)", 1, 1.0], ["(0,1)", 2, 0.0], ["(0,2)", 2, 0.0], ["(1,0)", 2, 0.0], ["(1,1)", 2, 0.0], ["(1,2)", 2, 0.0], ["(2,0)", 2, 0.0], ["(2,1)", 2, 0.0], ["(2,2)", 2, 0.0]]
+    }
+  }
+}
