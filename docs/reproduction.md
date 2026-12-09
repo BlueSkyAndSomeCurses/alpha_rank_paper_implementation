@@ -110,6 +110,7 @@ The next step is the final report and a fresh-environment reproduction.
 | `06_mujoco_soccer.py` | MuJoCo soccer reproduction and cycles | m=50; alpha 1e-4 to 500; 20 points |
 | `07_kuhn_poker.py` | 3- and 4-player Kuhn reproduction and sampling study | m=50; alpha 1e-4 to 300; 20 points |
 | `08_leduc_poker.py` | Leduc poker reproduction | m=50; alpha 1e-4 to 100; 20 points |
+| `09_minecraft.py` | [Minecraft extension](minecraft-results.md), not a paper result | m=50; alpha 0.01 to 100; 25 points |
 
 All notebooks listed above are implemented. Canonical sampling density is our
 choice; population size, payoffs, and plotted alpha ranges are verified against

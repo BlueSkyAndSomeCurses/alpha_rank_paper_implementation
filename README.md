@@ -246,3 +246,18 @@ Open the notebooks with `marimo edit`: `05_alphago.py`, `06_mujoco_soccer.py`,
 [the empirical reproduction report](docs/empirical-results.md) for data sources,
 inferred conventions, and evidence that the Kuhn rankings depend strongly on
 payoff sampling noise.
+
+## Minecraft extension
+
+Beyond the paper, Alpha-Rank ranks scripted bots that played on a real Minecraft server:
+1,440 PvP duels and 1,120 cooperative hunts. The matches are recorded, so the analysis
+does not need Minecraft:
+
+```sh
+uv run --group experiments python -m experiments.evaluate_minecraft
+uv run --group experiments marimo edit experiments/09_minecraft.py
+```
+
+A shield-based fighter wins the PvP ranking, and hunting together wins the cooperative
+one. See [the Minecraft results](docs/minecraft-results.md) for rules, uncertainty, and
+limitations, and [the Minecraft guide](minecraft/README.md) to play new matches.
