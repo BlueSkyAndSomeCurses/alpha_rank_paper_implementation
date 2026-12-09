@@ -1,7 +1,8 @@
 """
-Regenerate the Kuhn poker metagames with OpenSpiel's extensive-form fictitious play.
+Build reference Kuhn poker metagames with OpenSpiel, to check our own implementation.
 
-OpenSpiel is needed only to rebuild the committed fixture, not to run experiments:
+Experiments use experiments/poker.py instead. Tests compare it with this fixture.
+OpenSpiel is needed only to rebuild the fixture:
 
     uv run --with open-spiel==2.0.2 python -m experiments.generate_kuhn
 """
@@ -14,13 +15,11 @@ import re
 
 import numpy as np
 
-from experiments.empirical import KUHN_PATH
+from experiments.empirical import (
+    KUHN_EPISODES as EPISODES, KUHN_PATH, KUHN_ROUNDS as ITERATIONS, KUHN_SEEDS as PAPER_SEEDS,
+)
 
 
-EPISODES = 100
-ITERATIONS = 3
-# Seeds in OpenSpiel's response_graph_ucb_utils.get_kuhn_poker_data.
-PAPER_SEEDS = {3: 5, 4: 2}
 STUDY_SEEDS = range(20)
 
 

@@ -10,11 +10,12 @@ from experiments.empirical import (
     CASES, PAPER_CURVE_ATOL, kuhn_exact_scores, kuhn_seed_study, run_case, top_profile_counts,
 )
 from experiments.empirical_artifacts import seed_figure, write_artifacts
+from experiments.leduc_study import load_study, summarize, winners_figure
 
 
 def main():
     """
-    Run five metagames and the Kuhn sampling study; fail on any paper mismatch.
+    Run five metagames and both poker studies; fail on any paper mismatch.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("experiments/outputs/empirical"))
@@ -46,6 +47,14 @@ def main():
     (args.output / "kuhn_sampling.json").write_text(json.dumps(study, indent=2) + "\n")
     seed_figure(seeds).write_html(args.output / "kuhn_sampling.html", include_plotlyjs=True)
     print(f"kuhn sampling: {len(study['top_profile_counts'])} different winners across {len(seeds)} seeds")
+
+    leduc = load_study()
+    rows = summarize(leduc)
+    (args.output / "leduc_psro.json").write_text(json.dumps(rows, indent=2) + "\n")
+    winners_figure(leduc).write_html(args.output / "leduc_psro.html", include_plotlyjs=True)
+    for row in rows:
+        print(f"leduc, {row['agents']}: (0,0) first in {row['(0,0)_first']:g} of {row['runs']}, "
+              f"(2,2) first in {row['(2,2)_first']:g}")
 
 
 if __name__ == "__main__":

@@ -12,8 +12,9 @@ import numpy as np
 import plotly.graph_objects as go
 
 from alpharank import graph_components, response_graph
+from experiments import poker
 from experiments.empirical import (
-    CURVES_PATH, EMPIRICAL_PATH, KUHN_PATH, PAPER_CURVE_ATOL, EmpiricalRun, state_names,
+    CURVES_PATH, EMPIRICAL_PATH, PAPER_CURVE_ATOL, EmpiricalRun, state_names,
 )
 from experiments.graph_figures import response_figure
 
@@ -120,7 +121,7 @@ def write_artifacts(run: EmpiricalRun, output_root: str | Path) -> Path:
     run.sweep.write_json(output / "sweep.json")
     adjacency = response_graph(run.game)
     components = graph_components(adjacency)
-    inputs = [EMPIRICAL_PATH, CURVES_PATH] + ([KUHN_PATH] if run.config["mode"] == "kuhn" else [])
+    inputs = [EMPIRICAL_PATH, CURVES_PATH] + ([Path(poker.__file__)] if run.config["mode"] == "kuhn" else [])
     manifest = {
         "configuration": run.config,
         "fixture_sha256": {path.name: sha256(path.read_bytes()).hexdigest() for path in inputs},

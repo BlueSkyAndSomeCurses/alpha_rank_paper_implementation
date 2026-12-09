@@ -5,7 +5,7 @@ Empirical metagames from section 3.4, compared with the paper's plotted scores.
 from collections import Counter
 from dataclasses import dataclass
 from decimal import Decimal, localcontext
-from fractions import Fraction
+from functools import lru_cache
 import json
 from pathlib import Path
 
@@ -16,31 +16,44 @@ from alpharank import (
     response_graph, sweep_alpha,
 )
 from alpharank.sweep import SweepResult
+from experiments.poker import fictitious_play, kuhn_tree, sample_metagame
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
 EMPIRICAL_PATH = FIXTURES / "empirical.json"
+# OpenSpiel's version of the Kuhn metagames, used only to check ours.
 KUHN_PATH = FIXTURES / "kuhn_metagames.json"
 CURVES_PATH = FIXTURES / "paper_curves.json"
+KUHN_ROUNDS = 3
+KUHN_EPISODES = 100
+# Seeds in OpenSpiel's response_graph_ucb_utils.get_kuhn_poker_data, which the paper's figures match.
+KUHN_SEEDS = {3: 5, 4: 2}
 CASES = ("alphago", "mujoco_soccer", "kuhn_poker_3p", "kuhn_poker_4p", "leduc_poker")
 # PDF coordinates resolve scores to roughly 1e-7.
 PAPER_CURVE_ATOL = 1e-6
 
 
+@lru_cache
+def kuhn_oracles(players: int):
+    """
+    Run three rounds of fictitious play on our own Kuhn poker game tree.
+    """
+    return fictitious_play(kuhn_tree(players), KUHN_ROUNDS)
+
+
+@lru_cache
 def kuhn_game(players: int, *, exact: bool = False, seed: int | None = None) -> MultiPopulationGame:
     """
-    Load the published sampled metagame, its exact counterpart, or a seed-study sample.
+    Play the paper's sampled metagame, its exact counterpart, or a sample with another seed.
 
     Strategy k is the fictitious-play oracle from round k; 0 is uniform random.
     """
-    fixture = json.loads(KUHN_PATH.read_text())
-    data = fixture["games"][str(players)]
+    tree, oracles = kuhn_tree(players), kuhn_oracles(players)
     if exact:
-        rows = [[float(Fraction(value)) for value in row] for row in data["exact_payoffs"]]
-    else:
-        totals = data["episode_totals"] if seed is None else data["seed_study_totals"][str(seed)]
-        rows = np.array(totals) / fixture["episodes_per_entry"]
-    return MultiPopulationGame(tuple(np.reshape(row, data["shape"]) for row in rows))
+        return MultiPopulationGame(tuple(tree.metagame(oracles)))
+    seed = KUHN_SEEDS[players] if seed is None else seed
+    totals = sample_metagame(tree, oracles, KUHN_EPISODES, seed)
+    return MultiPopulationGame(tuple(totals / KUHN_EPISODES))
 
 
 def load_case(name: str):
@@ -210,9 +223,8 @@ def kuhn_seed_study(alpha: float = 300, m: int = 50) -> list[dict]:
     are entirely payoff-estimation noise. Use the Decimal reference because the
     float64 solver rejects some of these nearly decomposable chains.
     """
-    seeds = json.loads(KUHN_PATH.read_text())["games"]["3"]["seed_study_totals"]
     rows = []
-    for seed in map(int, seeds):
+    for seed in range(20):
         game = kuhn_game(3, seed=seed)
         scores = gth_reference(game, alpha, m)
         names = state_names(game)

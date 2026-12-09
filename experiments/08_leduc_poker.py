@@ -1,5 +1,5 @@
 """
-Reproduce the Leduc poker ranking from the published PSRO metagame.
+Reproduce the published Leduc poker ranking, then train and rank our own agents.
 """
 
 import marimo
@@ -73,6 +73,48 @@ def _(mo, run):
 @app.cell
 def _(dynamics_figure, run):
     dynamics_figure(run)
+    return
+
+
+@app.cell
+def _(mo):
+    from experiments.leduc_study import load_study as _load_study, summarize as _summarize, winners_figure as _winners_figure
+
+    _study = _load_study()
+    mo.vstack([
+        mo.md("""
+        ## Our own agents
+
+        The results above use the published payoff table. Here we implement the game
+        and train the agents ourselves with PSRO. Well-trained agents give a different
+        winner: the last pair `(2,2)`, not the first pair `(0,0)`.
+        """),
+        _winners_figure(_study), mo.ui.table(_summarize(_study)),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    episodes = mo.ui.slider(steps=[500, 2000, 5000, 25_000], value=5000, label="Training games per agent", show_value=True)
+    seed = mo.ui.number(start=0, stop=10_000, value=100, label="Seed")
+    start = mo.ui.run_button(label="Train new agents")
+    mo.vstack([mo.md("### Train a new set (up to about 10 seconds)"), episodes, seed, start])
+    return episodes, seed, start
+
+
+@app.cell
+def _(episodes, mo, seed, start):
+    from experiments.leduc_study import metagame as _metagame, rank as _rank, train as _train
+
+    mo.stop(not start.value)
+    _run = _train((episodes.value, int(seed.value)))
+    _result = _rank(_metagame(_run))
+    mo.vstack([
+        mo.md(f"**Ranked first:** {', '.join(_result['top_profiles'])} with score {_result['top_score']:.2f}."),
+        mo.ui.table([{"profile": name, "score": score} for name, score in _result["scores"].items()]),
+        mo.md("Each agent's payoff against the opponents it trained on:"), mo.ui.table(_run["quality"]),
+    ])
     return
 
 

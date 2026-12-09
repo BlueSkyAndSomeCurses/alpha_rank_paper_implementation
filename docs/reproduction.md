@@ -80,7 +80,8 @@ backend at 1024 states.
 Step 9 adds a data availability audit, five empirical metagames, curves recovered
 from the paper's vector figures, a Decimal GTH reference, and four notebooks.
 See [empirical results](empirical-results.md). Beyond the paper, it measures how
-Kuhn poker rankings change with payoff sampling noise.
+Kuhn poker rankings change with payoff sampling noise. Kuhn and Leduc poker, fictitious
+play, and PSRO are implemented in this repository; OpenSpiel only provides test references.
 The next step is the final report and a fresh-environment reproduction.
 
 | Step | Deliverable | Reference / validation |
@@ -109,8 +110,9 @@ The next step is the final report and a fresh-environment reproduction.
 | `05_alphago.py` | AlphaGo reproduction | m=50; alpha 1e-4 to 100; 20 points |
 | `06_mujoco_soccer.py` | MuJoCo soccer reproduction and cycles | m=50; alpha 1e-4 to 500; 20 points |
 | `07_kuhn_poker.py` | 3- and 4-player Kuhn reproduction and sampling study | m=50; alpha 1e-4 to 300; 20 points |
-| `08_leduc_poker.py` | Leduc poker reproduction | m=50; alpha 1e-4 to 100; 20 points |
+| `08_leduc_poker.py` | Leduc poker reproduction and our own PSRO agents | m=50; alpha 1e-4 to 100; 20 points |
 | `09_minecraft.py` | [Minecraft extension](minecraft-results.md), not a paper result | m=50; alpha 0.01 to 100; 25 points |
+| `10_heroes3.py` | [Heroes III extension](heroes3-results.md), not a paper result | m=50; alpha 0.01 to 100; 25 points |
 
 All notebooks listed above are implemented. Canonical sampling density is our
 choice; population size, payoffs, and plotted alpha ranges are verified against

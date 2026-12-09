@@ -241,6 +241,10 @@ This reproduces AlphaGo, MuJoCo soccer, 3- and 4-player Kuhn poker, and Leduc po
 All displayed scores and ranks match the paper, and sweep curves agree within
 `1e-7`. AlphaZero chess is missing because its payoff table is not public.
 
+Kuhn and Leduc poker are implemented from scratch in `experiments/poker.py`, and the Kuhn
+agents and payoffs come from that code. `experiments/psro.py` also trains new Leduc agents,
+which rank differently from the published ones. AlphaGo and soccer use published tables.
+
 Open the notebooks with `marimo edit`: `05_alphago.py`, `06_mujoco_soccer.py`,
 `07_kuhn_poker.py`, and `08_leduc_poker.py`. See
 [the empirical reproduction report](docs/empirical-results.md) for data sources,
@@ -261,3 +265,22 @@ uv run --group experiments marimo edit experiments/09_minecraft.py
 A shield-based fighter wins the PvP ranking, and hunting together wins the cooperative
 one. See [the Minecraft results](docs/minecraft-results.md) for rules, uncertainty, and
 limitations, and [the Minecraft guide](minecraft/README.md) to play new matches.
+
+## Heroes of Might and Magic III extension
+
+`experiments/heroes3.py` is our own simulator of Heroes III battles, built from the
+game's published rules and creature statistics, without heroes, spells, war machines or
+obstacles. Alpha-Rank ranks the nine town armies and eight battle tactics over 44,460
+seeded battles:
+
+```sh
+uv run --group experiments python -m experiments.heroes3_study      # replay the battles
+uv run --group experiments python -m experiments.evaluate_heroes3
+uv run --group experiments marimo edit experiments/10_heroes3.py
+uv run --group experiments python -m experiments.heroes3_replay  # replay videos, needs ffmpeg
+```
+
+Castle has the strongest army when both sides play greedily, but Tower wins when both
+sides play defensively, and one tactic produces a three-town cycle. Holding a line around
+the shooters is the strongest tactic. See [the Heroes III results](docs/heroes3-results.md)
+for the rules, simplifications and uncertainty.
