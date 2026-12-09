@@ -14,19 +14,129 @@
 
 \section{Problem and Contribution}
 % One paragraph. What problem does the paper address? What does it contribute?
+It is hard to evaluate agents in a multi-agent context in a feasable timeframe without sacraficing accuracy and interpretability of the evaluation results. Number of agents or strategies played naturally grow in a more interesting problems considered and complex interactions can be considered  to make the analysis more complete. Those factors not only increase the need of computational resources, but simply make a problem so complex, that a mere human brain can have hard times tracting the model, which may lead to errors. The paper reviewed in this report introduces algorithm called $\alpha$-Rank and theoretical grounding for it. The algorithm allows to evaluate agents behaviors in games with big number of players, strategies, and complex interactions between players in polynomial time. The evaluation is done not in the context of what strategies will be played to maximize the profit, but what strategies will be chosen under some evolutionary process of agents.
 
 \section{Method}
-% One or two paragraphs. What are the inputs, assumptions, and ranking scores?
+Section~3.1.1 of the paper describes the $\alpha$-Rank algorithm in four
+steps~\cite{omidshafiei2019alpharank}.
+
+\begin{enumerate}
+  \item \textbf{Construct the payoff tables.}
+  Consider a Go match between two AlphaGo variants, $A$ and $B$.
+  Each variant is a meta-strategy because it specifies how to play the
+  full game. List Black first and White second. The profile $(A,B)$ means
+  $A$ plays Black and $B$ plays White. The profile $(B,A)$ swaps them.
+
+  Both payoff tables use the same matchup as input. For $(A,B)$,
+  $M^1(A,B)$ records Black's estimated payoff and $M^2(A,B)$ records White's.
+  The entries are then estimated as the fraction of games each side wins
+  in repeated matches, using recorded results or simulations.
+
+  More generally, let $S_k$ be the set of meta-strategies available to role
+  $k$. The set of all profiles is $S_1 \times \cdots \times S_K$, where $K$
+  is the number of roles. For a profile $p$ in this set, $M^k(p)$ represents
+  the expected payoff to role $k$ when the agents in $p$ play the game.
+
+  \item \textbf{Compute the transition matrix $C$.}
+  In the multi-population model, each row of $C$ is a starting profile $p$.
+  Each column is a possible destination profile $q$. A single transition
+  can change the agent in only one role. For example, $(A,B)$ can move to
+  $(B,B)$ by changing Black's agent, but cannot move directly to $(B,A)$.
+
+  If only role $k$ changes, its payoff difference is
+  $\Delta = M^k(q) - M^k(p)$. The model introduces one individual using
+  the new strategy into the population for that role. The probability
+  that this strategy takes over the entire population is its fixation
+  probability $\rho$. Following Section~2.1.4 of the paper,
+  \[
+    \rho = \frac{1}{\sum_{\ell=0}^{m-1} e^{-\ell\alpha\Delta}},
+    \qquad
+    C_{pq} = \frac{\rho}{\sum_{j=1}^{K} (|S_j|-1)}.
+  \]
+  Here $m$ is the population size and $\alpha$ controls how strongly
+  payoff differences affect selection. The denominator in $C_{pq}$
+  counts the equally likely proposals that change one role. Set
+  $C_{pq}=0$ if more than one role changes. Set
+  $C_{pp}=1-\sum_{q\ne p} C_{pq}$ so each row sums to one.
+
+  One must use a sufficiently large ranking-intensity value $\alpha$ in
+  Eq.~(4) of the paper. This ensures that $\alpha$-Rank preserves the
+  ranking of strategies with closest correspondence to the Markov--Conley
+  chain (MCC) solution concept. A sufficiently large value depends on the
+  domain under study. A useful heuristic is to sweep over $\alpha$,
+  starting from a small value and increasing it exponentially until the
+  rankings converge.
+
+  \item \textbf{Compute the stationary distribution $\pi$.}
+  The matrix $C$ is a standard Markov chain transition matrix.
+  Standard methods for Markov chains can compute its unique stationary
+  distribution. Each entry of $\pi$ gives the long-run fraction of time
+  the populations spend in the corresponding strategy profile.
+
+  \item \textbf{Rank the strategy profiles.}
+  The stationary distribution $\pi$ gives the probability of finding the
+  populations in a given strategy profile at a late time. The populations
+  can keep switching profiles even after the distribution has stabilized.
+  To obtain the ranking, order the profiles from highest to lowest
+  stationary probability. In the single-population model, each state
+  is one agent's strategy, so the same ordering ranks the agents directly.
+\end{enumerate}
 
 \section{Evidence and Reproduction}
-% One or two paragraphs. Discuss one main result and what your implementation checks.
-% Cite the relevant figure or table and state the scope of your reproduction.
+\paragraph{Rock--Paper--Scissors.}
+Rock beats Scissors, Scissors beats Paper, and Paper beats Rock.
+The standard game has a unique Nash equilibrium in which both players
+choose each strategy with probability $1/3$. The authors analyze the game
+with the single-population $\alpha$-Rank model. In Figure~6, all three
+strategies receive a stationary score of $1/3$ for every $\alpha$ and tie
+for first place~\cite{omidshafiei2019alpharank}.
+
+\paragraph{Battle of the Sexes.}
+The two pure Nash equilibria are $(O,O)$ and $(M,M)$, where $O$ denotes
+Opera and $M$ denotes Movies. In the mixed equilibrium, the first player
+chooses Opera with probability $3/5$ and the second with probability $2/5$.
+The authors analyze the game with the two-population $\alpha$-Rank model.
+Figure~8 shows that as $\alpha$ increases, both coordination profiles
+approach a stationary score of $1/2$. The scores of the two profiles
+where the players choose different activities approach
+zero~\cite{omidshafiei2019alpharank}.
 
 \section{Critical Assessment}
 % Two or three paragraphs. Assess a strength and a limitation using specific evidence.
 
+$\alpha$-Rank is an interesting approach because computing a Nash equilibrium
+is hard in general-sum games. A Nash equilibrium gives a static description
+of how players' choices are mutual best responses. Replicator dynamics show
+how strategy frequencies change over time, but their trajectories become
+difficult to analyze as the number of strategies or players grows. The paper
+combines game-theoretic payoffs with evolutionary dynamics in a discrete
+Markov chain. Its stationary distribution gives a ranking that reflects
+the long-run behavior of the model~\cite{omidshafiei2019alpharank}.
+
+Because the evaluation is done not in the context of what strategies will be played to maximize the profit, but what strategies will be chosen under some evolutionary process of agents, it allows to obtain strategy profiles the try to compromise between strategical robustness and payoff maximization.
+
+One real limitation is that the number of strategy profiles can grow
+exponentially with the number of players. Property~3.3.2 gives a
+polynomial-time bound in the number of profiles~\cite{omidshafiei2019alpharank}.
+With two strategies per player, $K$ players already give $2^K$ profiles.
+Adding players can therefore make the computation expensive.
+
+The ranking describes behavior under the paper's mutation and selection
+model. A high score means the model visits a profile often in the long run.
+Using that score to predict real behavior requires evidence that agents
+adapt in a similar way~\cite[Section~3.1.2]{omidshafiei2019alpharank}.
+
+The score also depends on which agents are evaluated. In the AlphaZero
+analysis, some older agents regained positive scores as newer agents entered
+the pool. Their policies stayed fixed while the set of opponents
+changed~\cite[Section~3.4.2]{omidshafiei2019alpharank}.
+
 \section{Conclusion}
-% One short paragraph. State your overall judgment and where the method is useful.
+$\alpha$-Rank provides a way to evaluate a fixed pool of agents when their
+interactions include cycles. Its scores summarize long-run behavior under
+the paper's evolutionary model. These scores can be used to compare agents
+in that pool. Their interpretation depends on the payoff data and the model's
+assumptions.
 
 \begin{thebibliography}{1}
 \bibitem{omidshafiei2019alpharank}
