@@ -29,5 +29,6 @@ dev = [
 ]
 experiments = [
     "marimo>=0.26.1",
+    "pillow>=13.0.0",
     "plotly>=7.2.0",
 ]

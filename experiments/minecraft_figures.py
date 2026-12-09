@@ -1,5 +1,7 @@
 """
 Plotly figures for the Minecraft PvP and cooperative-hunt evaluations.
+
+Each figure takes an optional title, so other duel tournaments can reuse them.
 """
 
 import numpy as np
@@ -12,7 +14,7 @@ from experiments.minecraft import ALPHA, ALPHAS, M, Evaluation
 TITLES = {"pvp": "Minecraft PvP", "hunt": "Minecraft hunt"}
 
 
-def payoff_figure(result: Evaluation) -> go.Figure:
+def payoff_figure(result: Evaluation, title: str | None = None) -> go.Figure:
     """
     Show each row strategy's mean payoff against, or alongside, each column strategy.
     """
@@ -29,14 +31,14 @@ def payoff_figure(result: Evaluation) -> go.Figure:
         hovertemplate=("%{y} vs %{x}" if pvp else "%{y} with %{x}") + ": %{z:.3f}<extra></extra>",
     ))
     figure.update_layout(
-        title=f"{TITLES[result.mode]} · mean payoff of the row strategy",
+        title=f"{title or TITLES[result.mode]} · mean payoff of the row strategy",
         xaxis={"title": "Opponent" if pvp else "Partner", "side": "bottom"},
         yaxis={"autorange": "reversed"}, template="plotly_white", height=520,
     )
     return figure
 
 
-def ranking_figure(result: Evaluation, limit: int = 10) -> go.Figure:
+def ranking_figure(result: Evaluation, limit: int = 10, title: str | None = None) -> go.Figure:
     """
     Show scores with 95% bootstrap intervals, best first.
 
@@ -57,7 +59,7 @@ def ranking_figure(result: Evaluation, limit: int = 10) -> go.Figure:
                       "<br>first in %{customdata[2]:.0%} of resamples<extra></extra>",
     ))
     figure.update_layout(
-        title={"text": f"{TITLES[result.mode]} · Alpha-Rank scores<br><sup>alpha={ALPHA}, m={M}. "
+        title={"text": f"{title or TITLES[result.mode]} · Alpha-Rank scores<br><sup>alpha={ALPHA}, m={M}. "
                        f"Bars: all matches. Whiskers: 95% bootstrap interval over matches.{note}</sup>"},
         xaxis={"title": "Stationary probability", "range": [0, 1.02]},
         yaxis={"autorange": "reversed"}, template="plotly_white", height=200 + 34 * len(rows), bargap=0.4,
@@ -65,7 +67,7 @@ def ranking_figure(result: Evaluation, limit: int = 10) -> go.Figure:
     return figure
 
 
-def sweep_figure(result: Evaluation, limit: int = 8) -> go.Figure:
+def sweep_figure(result: Evaluation, limit: int = 8, title: str | None = None) -> go.Figure:
     """
     Show the highest-scoring labels across selection intensities.
     """
@@ -76,7 +78,7 @@ def sweep_figure(result: Evaluation, limit: int = 8) -> go.Figure:
                            line={"color": color, "width": 2},
                            hovertemplate="alpha=%{x:.3g}<br>score=%{y:.3f}<extra>%{fullData.name}</extra>")
     figure.update_layout(
-        title=f"{TITLES[result.mode]} · scores by selection intensity",
+        title=f"{title or TITLES[result.mode]} · scores by selection intensity",
         xaxis={"title": "Selection intensity alpha", "type": "log", "dtick": 1, "exponentformat": "power"},
         yaxis={"title": "Stationary probability", "rangemode": "tozero"},
         template="plotly_white", height=460,

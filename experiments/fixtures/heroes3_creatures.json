@@ -1,0 +1,1223 @@
+{
+ "source": "https://heroes.thelazy.net/index.php/List_of_creatures and the linked creature pages, Shadow of Death values; fetched 2026-12-09",
+ "creatures": [
+  {
+   "town": "Castle",
+   "level": 1,
+   "name": "Halberdier",
+   "attack": 6,
+   "defense": 5,
+   "min_damage": 2,
+   "max_damage": 3,
+   "health": 10,
+   "speed": 5,
+   "growth": 14,
+   "ai": 115,
+   "cost": 75,
+   "size": 1,
+   "abilities": {
+    "joust_immune": 1
+   }
+  },
+  {
+   "town": "Castle",
+   "level": 2,
+   "name": "Marksman",
+   "attack": 6,
+   "defense": 3,
+   "min_damage": 2,
+   "max_damage": 3,
+   "health": 10,
+   "speed": 6,
+   "growth": 9,
+   "ai": 184,
+   "cost": 150,
+   "size": 1,
+   "abilities": {
+    "double_shot": 1,
+    "shots": 24
+   }
+  },
+  {
+   "town": "Castle",
+   "level": 3,
+   "name": "Royal Griffin",
+   "attack": 9,
+   "defense": 9,
+   "min_damage": 3,
+   "max_damage": 6,
+   "health": 25,
+   "speed": 9,
+   "growth": 7,
+   "ai": 448,
+   "cost": 240,
+   "size": 2,
+   "abilities": {
+    "unlimited_retaliation": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Castle",
+   "level": 4,
+   "name": "Crusader",
+   "attack": 12,
+   "defense": 12,
+   "min_damage": 7,
+   "max_damage": 10,
+   "health": 35,
+   "speed": 6,
+   "growth": 4,
+   "ai": 588,
+   "cost": 400,
+   "size": 1,
+   "abilities": {
+    "double_strike": 1
+   }
+  },
+  {
+   "town": "Castle",
+   "level": 5,
+   "name": "Zealot",
+   "attack": 12,
+   "defense": 10,
+   "min_damage": 10,
+   "max_damage": 12,
+   "health": 30,
+   "speed": 7,
+   "growth": 3,
+   "ai": 750,
+   "cost": 450,
+   "size": 1,
+   "abilities": {
+    "no_melee_penalty": 1,
+    "shots": 24
+   }
+  },
+  {
+   "town": "Castle",
+   "level": 6,
+   "name": "Champion",
+   "attack": 16,
+   "defense": 16,
+   "min_damage": 20,
+   "max_damage": 25,
+   "health": 100,
+   "speed": 9,
+   "growth": 2,
+   "ai": 2100,
+   "cost": 1200,
+   "size": 2,
+   "abilities": {
+    "jousting": 1
+   }
+  },
+  {
+   "town": "Castle",
+   "level": 7,
+   "name": "Archangel",
+   "attack": 30,
+   "defense": 30,
+   "min_damage": 50,
+   "max_damage": 50,
+   "health": 250,
+   "speed": 18,
+   "growth": 1,
+   "ai": 8776,
+   "cost": 5000,
+   "size": 2,
+   "abilities": {
+    "hates": [
+     "Arch Devil"
+    ],
+    "resurrect": 100,
+    "morale_aura": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Rampart",
+   "level": 1,
+   "name": "Centaur Captain",
+   "attack": 6,
+   "defense": 3,
+   "min_damage": 2,
+   "max_damage": 3,
+   "health": 10,
+   "speed": 8,
+   "growth": 14,
+   "ai": 138,
+   "cost": 90,
+   "size": 2,
+   "abilities": {}
+  },
+  {
+   "town": "Rampart",
+   "level": 2,
+   "name": "Battle Dwarf",
+   "attack": 7,
+   "defense": 7,
+   "min_damage": 2,
+   "max_damage": 4,
+   "health": 20,
+   "speed": 5,
+   "growth": 8,
+   "ai": 209,
+   "cost": 150,
+   "size": 1,
+   "abilities": {
+    "magic_resistance": 0.4
+   }
+  },
+  {
+   "town": "Rampart",
+   "level": 3,
+   "name": "Grand Elf",
+   "attack": 9,
+   "defense": 5,
+   "min_damage": 3,
+   "max_damage": 5,
+   "health": 15,
+   "speed": 7,
+   "growth": 7,
+   "ai": 331,
+   "cost": 225,
+   "size": 1,
+   "abilities": {
+    "double_shot": 1,
+    "shots": 24
+   }
+  },
+  {
+   "town": "Rampart",
+   "level": 4,
+   "name": "Silver Pegasus",
+   "attack": 9,
+   "defense": 10,
+   "min_damage": 5,
+   "max_damage": 9,
+   "health": 30,
+   "speed": 12,
+   "growth": 5,
+   "ai": 532,
+   "cost": 275,
+   "size": 2,
+   "abilities": {
+    "flying": 1
+   }
+  },
+  {
+   "town": "Rampart",
+   "level": 5,
+   "name": "Dendroid Soldier",
+   "attack": 9,
+   "defense": 12,
+   "min_damage": 10,
+   "max_damage": 14,
+   "health": 65,
+   "speed": 4,
+   "growth": 3,
+   "ai": 803,
+   "cost": 425,
+   "size": 1,
+   "abilities": {
+    "bind": 1
+   }
+  },
+  {
+   "town": "Rampart",
+   "level": 6,
+   "name": "War Unicorn",
+   "attack": 15,
+   "defense": 14,
+   "min_damage": 18,
+   "max_damage": 22,
+   "health": 110,
+   "speed": 9,
+   "growth": 2,
+   "ai": 2030,
+   "cost": 950,
+   "size": 2,
+   "abilities": {
+    "blind": 0.2,
+    "resistance_aura": 0.2
+   }
+  },
+  {
+   "town": "Rampart",
+   "level": 7,
+   "name": "Gold Dragon",
+   "attack": 27,
+   "defense": 27,
+   "min_damage": 40,
+   "max_damage": 50,
+   "health": 250,
+   "speed": 16,
+   "growth": 1,
+   "ai": 8613,
+   "cost": 4000,
+   "size": 2,
+   "abilities": {
+    "breath": 1,
+    "spell_immunity": 4,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Tower",
+   "level": 1,
+   "name": "Master Gremlin",
+   "attack": 4,
+   "defense": 4,
+   "min_damage": 1,
+   "max_damage": 2,
+   "health": 4,
+   "speed": 5,
+   "growth": 16,
+   "ai": 66,
+   "cost": 40,
+   "size": 1,
+   "abilities": {
+    "shots": 8
+   }
+  },
+  {
+   "town": "Tower",
+   "level": 2,
+   "name": "Obsidian Gargoyle",
+   "attack": 7,
+   "defense": 7,
+   "min_damage": 2,
+   "max_damage": 3,
+   "health": 16,
+   "speed": 9,
+   "growth": 9,
+   "ai": 201,
+   "cost": 160,
+   "size": 1,
+   "abilities": {
+    "nonliving": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Tower",
+   "level": 3,
+   "name": "Iron Golem",
+   "attack": 9,
+   "defense": 10,
+   "min_damage": 4,
+   "max_damage": 5,
+   "health": 35,
+   "speed": 5,
+   "growth": 6,
+   "ai": 412,
+   "cost": 200,
+   "size": 1,
+   "abilities": {
+    "nonliving": 1,
+    "golem": 1,
+    "spell_damage": 0.25
+   }
+  },
+  {
+   "town": "Tower",
+   "level": 4,
+   "name": "Arch Mage",
+   "attack": 12,
+   "defense": 9,
+   "min_damage": 7,
+   "max_damage": 9,
+   "health": 30,
+   "speed": 7,
+   "growth": 4,
+   "ai": 680,
+   "cost": 450,
+   "size": 1,
+   "abilities": {
+    "no_melee_penalty": 1,
+    "shots": 24
+   }
+  },
+  {
+   "town": "Tower",
+   "level": 5,
+   "name": "Master Genie",
+   "attack": 12,
+   "defense": 12,
+   "min_damage": 13,
+   "max_damage": 16,
+   "health": 40,
+   "speed": 11,
+   "growth": 3,
+   "ai": 942,
+   "cost": 600,
+   "size": 1,
+   "abilities": {
+    "genie": 3,
+    "hates": [
+     "Efreet Sultan"
+    ],
+    "flying": 1
+   }
+  },
+  {
+   "town": "Tower",
+   "level": 6,
+   "name": "Naga Queen",
+   "attack": 16,
+   "defense": 13,
+   "min_damage": 30,
+   "max_damage": 30,
+   "health": 110,
+   "speed": 7,
+   "growth": 2,
+   "ai": 2840,
+   "cost": 1600,
+   "size": 2,
+   "abilities": {
+    "no_retaliation": 1
+   }
+  },
+  {
+   "town": "Tower",
+   "level": 7,
+   "name": "Titan",
+   "attack": 24,
+   "defense": 24,
+   "min_damage": 40,
+   "max_damage": 60,
+   "health": 300,
+   "speed": 11,
+   "growth": 1,
+   "ai": 7500,
+   "cost": 5000,
+   "size": 1,
+   "abilities": {
+    "no_melee_penalty": 1,
+    "mind_immune": 1,
+    "hates": [
+     "Black Dragon"
+    ],
+    "shots": 24
+   }
+  },
+  {
+   "town": "Inferno",
+   "level": 1,
+   "name": "Familiar",
+   "attack": 4,
+   "defense": 4,
+   "min_damage": 1,
+   "max_damage": 2,
+   "health": 4,
+   "speed": 7,
+   "growth": 15,
+   "ai": 60,
+   "cost": 60,
+   "size": 1,
+   "abilities": {}
+  },
+  {
+   "town": "Inferno",
+   "level": 2,
+   "name": "Magog",
+   "attack": 7,
+   "defense": 4,
+   "min_damage": 2,
+   "max_damage": 4,
+   "health": 13,
+   "speed": 6,
+   "growth": 8,
+   "ai": 240,
+   "cost": 175,
+   "size": 1,
+   "abilities": {
+    "fireball": 1,
+    "shots": 24
+   }
+  },
+  {
+   "town": "Inferno",
+   "level": 3,
+   "name": "Cerberus",
+   "attack": 10,
+   "defense": 8,
+   "min_damage": 2,
+   "max_damage": 7,
+   "health": 25,
+   "speed": 8,
+   "growth": 5,
+   "ai": 392,
+   "cost": 250,
+   "size": 2,
+   "abilities": {
+    "three_heads": 1,
+    "no_retaliation": 1
+   }
+  },
+  {
+   "town": "Inferno",
+   "level": 4,
+   "name": "Horned Demon",
+   "attack": 10,
+   "defense": 10,
+   "min_damage": 7,
+   "max_damage": 9,
+   "health": 40,
+   "speed": 6,
+   "growth": 4,
+   "ai": 480,
+   "cost": 270,
+   "size": 1,
+   "abilities": {}
+  },
+  {
+   "town": "Inferno",
+   "level": 5,
+   "name": "Pit Lord",
+   "attack": 13,
+   "defense": 13,
+   "min_damage": 13,
+   "max_damage": 17,
+   "health": 45,
+   "speed": 7,
+   "growth": 3,
+   "ai": 1224,
+   "cost": 700,
+   "size": 1,
+   "abilities": {
+    "summon_demons": 50
+   }
+  },
+  {
+   "town": "Inferno",
+   "level": 6,
+   "name": "Efreet Sultan",
+   "attack": 16,
+   "defense": 14,
+   "min_damage": 16,
+   "max_damage": 24,
+   "health": 90,
+   "speed": 13,
+   "growth": 2,
+   "ai": 1848,
+   "cost": 1100,
+   "size": 1,
+   "abilities": {
+    "fire_immune": 1,
+    "fire_shield": 0.2,
+    "hates": [
+     "Master Genie"
+    ],
+    "flying": 1
+   }
+  },
+  {
+   "town": "Inferno",
+   "level": 7,
+   "name": "Arch Devil",
+   "attack": 26,
+   "defense": 28,
+   "min_damage": 30,
+   "max_damage": 40,
+   "health": 200,
+   "speed": 17,
+   "growth": 1,
+   "ai": 7115,
+   "cost": 4500,
+   "size": 1,
+   "abilities": {
+    "no_retaliation": 1,
+    "hates": [
+     "Archangel"
+    ],
+    "teleport": 1
+   }
+  },
+  {
+   "town": "Necropolis",
+   "level": 1,
+   "name": "Skeleton Warrior",
+   "attack": 6,
+   "defense": 6,
+   "min_damage": 1,
+   "max_damage": 3,
+   "health": 6,
+   "speed": 5,
+   "growth": 12,
+   "ai": 85,
+   "cost": 70,
+   "size": 1,
+   "abilities": {
+    "undead": 1
+   }
+  },
+  {
+   "town": "Necropolis",
+   "level": 2,
+   "name": "Zombie",
+   "attack": 5,
+   "defense": 5,
+   "min_damage": 2,
+   "max_damage": 3,
+   "health": 20,
+   "speed": 4,
+   "growth": 8,
+   "ai": 128,
+   "cost": 125,
+   "size": 1,
+   "abilities": {
+    "undead": 1,
+    "disease": 0.2
+   }
+  },
+  {
+   "town": "Necropolis",
+   "level": 3,
+   "name": "Wraith",
+   "attack": 7,
+   "defense": 7,
+   "min_damage": 3,
+   "max_damage": 5,
+   "health": 18,
+   "speed": 7,
+   "growth": 7,
+   "ai": 315,
+   "cost": 230,
+   "size": 1,
+   "abilities": {
+    "undead": 1,
+    "regenerate": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Necropolis",
+   "level": 4,
+   "name": "Vampire Lord",
+   "attack": 10,
+   "defense": 10,
+   "min_damage": 5,
+   "max_damage": 8,
+   "health": 40,
+   "speed": 9,
+   "growth": 4,
+   "ai": 783,
+   "cost": 500,
+   "size": 1,
+   "abilities": {
+    "undead": 1,
+    "no_retaliation": 1,
+    "life_drain": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Necropolis",
+   "level": 5,
+   "name": "Power Lich",
+   "attack": 13,
+   "defense": 10,
+   "min_damage": 11,
+   "max_damage": 15,
+   "health": 40,
+   "speed": 7,
+   "growth": 3,
+   "ai": 1079,
+   "cost": 600,
+   "size": 1,
+   "abilities": {
+    "undead": 1,
+    "death_cloud": 1,
+    "shots": 24
+   }
+  },
+  {
+   "town": "Necropolis",
+   "level": 6,
+   "name": "Dread Knight",
+   "attack": 18,
+   "defense": 18,
+   "min_damage": 15,
+   "max_damage": 30,
+   "health": 120,
+   "speed": 9,
+   "growth": 2,
+   "ai": 2382,
+   "cost": 1500,
+   "size": 2,
+   "abilities": {
+    "undead": 1,
+    "curse": 0.2,
+    "death_blow": 0.2
+   }
+  },
+  {
+   "town": "Necropolis",
+   "level": 7,
+   "name": "Ghost Dragon",
+   "attack": 19,
+   "defense": 17,
+   "min_damage": 25,
+   "max_damage": 50,
+   "health": 200,
+   "speed": 14,
+   "growth": 1,
+   "ai": 4696,
+   "cost": 3000,
+   "size": 2,
+   "abilities": {
+    "undead": 1,
+    "morale_drain": 1,
+    "aging": 0.2,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Dungeon",
+   "level": 1,
+   "name": "Infernal Troglodyte",
+   "attack": 5,
+   "defense": 4,
+   "min_damage": 1,
+   "max_damage": 3,
+   "health": 6,
+   "speed": 5,
+   "growth": 14,
+   "ai": 84,
+   "cost": 65,
+   "size": 1,
+   "abilities": {
+    "petrify_immune": 1
+   }
+  },
+  {
+   "town": "Dungeon",
+   "level": 2,
+   "name": "Harpy Hag",
+   "attack": 6,
+   "defense": 6,
+   "min_damage": 1,
+   "max_damage": 4,
+   "health": 14,
+   "speed": 9,
+   "growth": 8,
+   "ai": 238,
+   "cost": 170,
+   "size": 1,
+   "abilities": {
+    "strike_and_return": 1,
+    "no_retaliation": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Dungeon",
+   "level": 3,
+   "name": "Evil Eye",
+   "attack": 10,
+   "defense": 8,
+   "min_damage": 3,
+   "max_damage": 5,
+   "health": 22,
+   "speed": 7,
+   "growth": 7,
+   "ai": 367,
+   "cost": 280,
+   "size": 1,
+   "abilities": {
+    "no_melee_penalty": 1,
+    "shots": 24
+   }
+  },
+  {
+   "town": "Dungeon",
+   "level": 4,
+   "name": "Medusa Queen",
+   "attack": 10,
+   "defense": 10,
+   "min_damage": 6,
+   "max_damage": 8,
+   "health": 30,
+   "speed": 6,
+   "growth": 4,
+   "ai": 577,
+   "cost": 330,
+   "size": 2,
+   "abilities": {
+    "no_melee_penalty": 1,
+    "petrify": 0.2,
+    "shots": 8
+   }
+  },
+  {
+   "town": "Dungeon",
+   "level": 5,
+   "name": "Minotaur King",
+   "attack": 15,
+   "defense": 15,
+   "min_damage": 12,
+   "max_damage": 20,
+   "health": 50,
+   "speed": 8,
+   "growth": 3,
+   "ai": 1068,
+   "cost": 575,
+   "size": 1,
+   "abilities": {
+    "min_morale": 1
+   }
+  },
+  {
+   "town": "Dungeon",
+   "level": 6,
+   "name": "Scorpicore",
+   "attack": 16,
+   "defense": 14,
+   "min_damage": 14,
+   "max_damage": 20,
+   "health": 80,
+   "speed": 11,
+   "growth": 2,
+   "ai": 1589,
+   "cost": 1050,
+   "size": 2,
+   "abilities": {
+    "paralyze": 0.2,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Dungeon",
+   "level": 7,
+   "name": "Black Dragon",
+   "attack": 25,
+   "defense": 25,
+   "min_damage": 40,
+   "max_damage": 50,
+   "health": 300,
+   "speed": 15,
+   "growth": 1,
+   "ai": 8721,
+   "cost": 4000,
+   "size": 2,
+   "abilities": {
+    "breath": 1,
+    "spell_immunity": 5,
+    "hates": [
+     "Titan"
+    ],
+    "flying": 1
+   }
+  },
+  {
+   "town": "Stronghold",
+   "level": 1,
+   "name": "Hobgoblin",
+   "attack": 5,
+   "defense": 3,
+   "min_damage": 1,
+   "max_damage": 2,
+   "health": 5,
+   "speed": 7,
+   "growth": 15,
+   "ai": 78,
+   "cost": 50,
+   "size": 1,
+   "abilities": {}
+  },
+  {
+   "town": "Stronghold",
+   "level": 2,
+   "name": "Wolf Raider",
+   "attack": 8,
+   "defense": 5,
+   "min_damage": 3,
+   "max_damage": 4,
+   "health": 10,
+   "speed": 8,
+   "growth": 9,
+   "ai": 203,
+   "cost": 140,
+   "size": 2,
+   "abilities": {
+    "double_strike": 1
+   }
+  },
+  {
+   "town": "Stronghold",
+   "level": 3,
+   "name": "Orc Chieftain",
+   "attack": 8,
+   "defense": 4,
+   "min_damage": 2,
+   "max_damage": 5,
+   "health": 20,
+   "speed": 5,
+   "growth": 7,
+   "ai": 240,
+   "cost": 165,
+   "size": 1,
+   "abilities": {
+    "shots": 24
+   }
+  },
+  {
+   "town": "Stronghold",
+   "level": 4,
+   "name": "Ogre Mage",
+   "attack": 13,
+   "defense": 7,
+   "min_damage": 6,
+   "max_damage": 12,
+   "health": 60,
+   "speed": 5,
+   "growth": 4,
+   "ai": 672,
+   "cost": 400,
+   "size": 1,
+   "abilities": {
+    "bloodlust_caster": 3
+   }
+  },
+  {
+   "town": "Stronghold",
+   "level": 5,
+   "name": "Thunderbird",
+   "attack": 13,
+   "defense": 11,
+   "min_damage": 11,
+   "max_damage": 15,
+   "health": 60,
+   "speed": 11,
+   "growth": 3,
+   "ai": 1106,
+   "cost": 700,
+   "size": 2,
+   "abilities": {
+    "lightning": 0.2,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Stronghold",
+   "level": 6,
+   "name": "Cyclops King",
+   "attack": 17,
+   "defense": 13,
+   "min_damage": 16,
+   "max_damage": 20,
+   "health": 70,
+   "speed": 8,
+   "growth": 2,
+   "ai": 1443,
+   "cost": 1100,
+   "size": 1,
+   "abilities": {
+    "shots": 24
+   }
+  },
+  {
+   "town": "Stronghold",
+   "level": 7,
+   "name": "Ancient Behemoth",
+   "attack": 19,
+   "defense": 19,
+   "min_damage": 30,
+   "max_damage": 50,
+   "health": 300,
+   "speed": 9,
+   "growth": 1,
+   "ai": 6168,
+   "cost": 3000,
+   "size": 2,
+   "abilities": {
+    "ignore_defense": 0.8
+   }
+  },
+  {
+   "town": "Fortress",
+   "level": 1,
+   "name": "Gnoll Marauder",
+   "attack": 4,
+   "defense": 6,
+   "min_damage": 2,
+   "max_damage": 3,
+   "health": 6,
+   "speed": 5,
+   "growth": 12,
+   "ai": 90,
+   "cost": 70,
+   "size": 1,
+   "abilities": {}
+  },
+  {
+   "town": "Fortress",
+   "level": 2,
+   "name": "Lizard Warrior",
+   "attack": 6,
+   "defense": 8,
+   "min_damage": 2,
+   "max_damage": 5,
+   "health": 15,
+   "speed": 5,
+   "growth": 9,
+   "ai": 156,
+   "cost": 140,
+   "size": 1,
+   "abilities": {
+    "shots": 24
+   }
+  },
+  {
+   "town": "Fortress",
+   "level": 3,
+   "name": "Dragon Fly",
+   "attack": 8,
+   "defense": 10,
+   "min_damage": 2,
+   "max_damage": 5,
+   "health": 20,
+   "speed": 13,
+   "growth": 8,
+   "ai": 312,
+   "cost": 240,
+   "size": 1,
+   "abilities": {
+    "weakness": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Fortress",
+   "level": 4,
+   "name": "Greater Basilisk",
+   "attack": 12,
+   "defense": 12,
+   "min_damage": 6,
+   "max_damage": 10,
+   "health": 40,
+   "speed": 7,
+   "growth": 4,
+   "ai": 714,
+   "cost": 400,
+   "size": 2,
+   "abilities": {
+    "petrify": 0.2
+   }
+  },
+  {
+   "town": "Fortress",
+   "level": 5,
+   "name": "Mighty Gorgon",
+   "attack": 11,
+   "defense": 16,
+   "min_damage": 12,
+   "max_damage": 16,
+   "health": 70,
+   "speed": 6,
+   "growth": 3,
+   "ai": 1028,
+   "cost": 600,
+   "size": 2,
+   "abilities": {
+    "death_stare": 0.1
+   }
+  },
+  {
+   "town": "Fortress",
+   "level": 6,
+   "name": "Wyvern Monarch",
+   "attack": 14,
+   "defense": 14,
+   "min_damage": 18,
+   "max_damage": 22,
+   "health": 70,
+   "speed": 11,
+   "growth": 2,
+   "ai": 1518,
+   "cost": 1100,
+   "size": 2,
+   "abilities": {
+    "poison": 0.3,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Fortress",
+   "level": 7,
+   "name": "Chaos Hydra",
+   "attack": 18,
+   "defense": 20,
+   "min_damage": 25,
+   "max_damage": 45,
+   "health": 250,
+   "speed": 7,
+   "growth": 1,
+   "ai": 5931,
+   "cost": 3500,
+   "size": 2,
+   "abilities": {
+    "attack_all": 1,
+    "no_retaliation": 1
+   }
+  },
+  {
+   "town": "Conflux",
+   "level": 1,
+   "name": "Sprite",
+   "attack": 2,
+   "defense": 2,
+   "min_damage": 1,
+   "max_damage": 3,
+   "health": 3,
+   "speed": 9,
+   "growth": 20,
+   "ai": 95,
+   "cost": 30,
+   "size": 1,
+   "abilities": {
+    "no_retaliation": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Conflux",
+   "level": 2,
+   "name": "Storm Elemental",
+   "attack": 9,
+   "defense": 9,
+   "min_damage": 2,
+   "max_damage": 8,
+   "health": 25,
+   "speed": 8,
+   "growth": 6,
+   "ai": 486,
+   "cost": 275,
+   "size": 1,
+   "abilities": {
+    "element": "air",
+    "shots": 24
+   }
+  },
+  {
+   "town": "Conflux",
+   "level": 3,
+   "name": "Ice Elemental",
+   "attack": 8,
+   "defense": 10,
+   "min_damage": 3,
+   "max_damage": 7,
+   "health": 30,
+   "speed": 6,
+   "growth": 6,
+   "ai": 380,
+   "cost": 375,
+   "size": 2,
+   "abilities": {
+    "element": "water",
+    "shots": 24
+   }
+  },
+  {
+   "town": "Conflux",
+   "level": 4,
+   "name": "Energy Elemental",
+   "attack": 12,
+   "defense": 8,
+   "min_damage": 4,
+   "max_damage": 6,
+   "health": 35,
+   "speed": 8,
+   "growth": 5,
+   "ai": 470,
+   "cost": 400,
+   "size": 1,
+   "abilities": {
+    "element": "fire",
+    "fire_immune": 1,
+    "flying": 1
+   }
+  },
+  {
+   "town": "Conflux",
+   "level": 5,
+   "name": "Magma Elemental",
+   "attack": 11,
+   "defense": 11,
+   "min_damage": 6,
+   "max_damage": 10,
+   "health": 40,
+   "speed": 6,
+   "growth": 4,
+   "ai": 490,
+   "cost": 500,
+   "size": 1,
+   "abilities": {
+    "element": "earth"
+   }
+  },
+  {
+   "town": "Conflux",
+   "level": 6,
+   "name": "Magic Elemental",
+   "attack": 15,
+   "defense": 13,
+   "min_damage": 15,
+   "max_damage": 25,
+   "health": 80,
+   "speed": 9,
+   "growth": 2,
+   "ai": 2012,
+   "cost": 800,
+   "size": 1,
+   "abilities": {
+    "element": "magic",
+    "attack_all": 1,
+    "no_retaliation": 1,
+    "spell_immunity": 5,
+    "half_vs_magic_immune": 1
+   }
+  },
+  {
+   "town": "Conflux",
+   "level": 7,
+   "name": "Phoenix",
+   "attack": 21,
+   "defense": 18,
+   "min_damage": 30,
+   "max_damage": 40,
+   "health": 200,
+   "speed": 21,
+   "growth": 2,
+   "ai": 6721,
+   "cost": 2000,
+   "size": 2,
+   "abilities": {
+    "breath": 1,
+    "fire_immune": 1,
+    "rebirth": 0.2,
+    "flying": 1
+   }
+  }
+ ],
+ "summons": [
+  {
+   "town": null,
+   "level": 4,
+   "name": "Demon",
+   "attack": 10,
+   "defense": 10,
+   "min_damage": 7,
+   "max_damage": 9,
+   "health": 35,
+   "speed": 5,
+   "growth": 4,
+   "ai": 445,
+   "cost": 250,
+   "size": 1,
+   "abilities": {}
+  }
+ ]
+}
