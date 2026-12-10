@@ -8,6 +8,9 @@ Two questions:
 - tactics: which way of playing is strongest? Both sides get the same town's army
   and differ only in tactic; every town is played.
 
+A third, combined tournament lets each side pick both: every strategy is a town's
+army played with one tactic, such as Castle/guard against Tower/rush.
+
 Run python -m experiments.heroes3_study to replay every battle and rewrite
 experiments/fixtures/heroes3_battles.json. Battles are seeded, so the file is
 reproducible.
@@ -31,6 +34,7 @@ RESULTS = Path(__file__).resolve().parent / "fixtures" / "heroes3_battles.json"
 DEFAULT_TACTIC = "trader"
 WEEKS = (1, 2, 4)
 TACTIC_WEEKS = 2
+COMBINED_WEEKS = 2
 
 
 def budget(weeks: float) -> float:
@@ -40,7 +44,7 @@ def budget(weeks: float) -> float:
     return sum(army_cost(army(town, weeks)) for town in TOWNS) / len(TOWNS)
 
 
-def settings(reps_towns: int = 100, reps_tactics: int = 40) -> dict[str, dict]:
+def settings(reps_towns: int = 100, reps_tactics: int = 40, reps_combined: int = 100) -> dict[str, dict]:
     """
     Describe every tournament: what fights, how often, and with which armies.
 
@@ -58,18 +62,31 @@ def settings(reps_towns: int = 100, reps_tactics: int = 40) -> dict[str, dict]:
             found[f"towns-2w-{tactic}"] = {"kind": "towns", "weeks": 2, "tactic": tactic,
                                            "reps": reps_towns // 2}
     found["tactics"] = {"kind": "tactics", "weeks": TACTIC_WEEKS, "reps": reps_tactics}
+    found["combined"] = {"kind": "combined", "weeks": COMBINED_WEEKS, "reps": reps_combined}
     return found
+
+
+def strategies(setting: dict) -> tuple[str, ...]:
+    """
+    Name a tournament's strategies: towns, tactics, or town/tactic pairs.
+    """
+    if setting["kind"] == "towns":
+        return TOWNS
+    if setting["kind"] == "tactics":
+        return tuple(TACTICS)
+    return tuple(f"{town}/{tactic}" for town in TOWNS for tactic in TACTICS)
 
 
 def battles(name: str, setting: dict) -> list[tuple]:
     """
     List every battle of a tournament as (a, b, town, a_attacks, seed).
 
-    Strategies a and b are towns or tactics. Each unordered pair, a pair with itself
-    included, plays reps battles with a attacking in half of them.
+    Strategies a and b are towns, tactics or town/tactic pairs. Each unordered pair,
+    a pair with itself included, plays reps battles with a attacking in half of them.
+    Tactic battles repeat this for every town's army.
     """
-    names = TOWNS if setting["kind"] == "towns" else tuple(TACTICS)
-    towns = (None,) if setting["kind"] == "towns" else TOWNS
+    names = strategies(setting)
+    towns = TOWNS if setting["kind"] == "tactics" else (None,)
     jobs = []
     for (i, a), (j, b) in itertools.combinations_with_replacement(enumerate(names), 2):
         for town in towns:
@@ -84,15 +101,18 @@ def play(job: tuple, setting: dict) -> dict:
     Fight one battle and report it from a's point of view.
     """
     a, b, town, a_attacks, seed = job
+    sides = (a, b) if a_attacks else (b, a)
     if setting["kind"] == "towns":
         armies = {s: army(s, setting["weeks"], setting.get("budget")) for s in (a, b)}
         tactics = {s: TACTICS[setting["tactic"]] for s in (a, b)}
-        sides = (a, b) if a_attacks else (b, a)
         result = Battle([armies[sides[0]], armies[sides[1]]],
                         [tactics[sides[0]], tactics[sides[1]]], seed).play()
+    elif setting["kind"] == "combined":
+        picks = [side.split("/") for side in sides]
+        result = Battle([army(town_, setting["weeks"]) for town_, _ in picks],
+                        [TACTICS[tactic] for _, tactic in picks], seed).play()
     else:
         stacks = army(town, setting["weeks"])
-        sides = (a, b) if a_attacks else (b, a)
         result = Battle([stacks, stacks], [TACTICS[sides[0]], TACTICS[sides[1]]], seed).play()
     winner = result["winner"]
     score = 0.5 if winner is None else float((winner == 0) == a_attacks)
@@ -152,6 +172,8 @@ def describe(name: str, setting: dict) -> str:
     """
     if setting["kind"] == "tactics":
         return f"Tactics, same army on both sides, {setting['weeks']} weeks, all towns"
+    if setting["kind"] == "combined":
+        return f"Town and tactic chosen together, {setting['weeks']} weeks"
     army_ = f"{setting['weeks']} week{'s' * (setting['weeks'] != 1)} of growth"
     if "budget" in setting:
         army_ = f"equal gold ({setting['budget']:,})"
@@ -217,16 +239,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--reps-towns", type=int, default=100)
     parser.add_argument("--reps-tactics", type=int, default=40)
+    parser.add_argument("--reps-combined", type=int, default=100)
+    parser.add_argument("--only", nargs="+", default=None,
+                        help="replay only these tournaments and keep the others recorded in --output")
     parser.add_argument("--workers", type=int, default=None)
     parser.add_argument("--output", type=Path, default=RESULTS)
     args = parser.parse_args()
+    chosen = settings(args.reps_towns, args.reps_tactics, args.reps_combined)
     found = {}
-    for name, setting in settings(args.reps_towns, args.reps_tactics).items():
+    if args.only:
+        unknown = set(args.only) - set(chosen)
+        if unknown:
+            parser.error(f"unknown tournaments: {', '.join(sorted(unknown))}")
+        found = json.loads(args.output.read_text())["tournaments"] if args.output.exists() else {}
+        chosen = {name: chosen[name] for name in args.only}
+    for name, setting in chosen.items():
         start = time.time()
         records = run(name, setting, args.workers)
         found[name] = {**setting, "records": records}
         n = sum(r["wins"] + r["draws"] + r["losses"] for r in records)
         print(f"{name}: {n} battles in {time.time() - start:.0f}s", flush=True)
+    found = {name: found[name] for name in settings() if name in found}
     args.output.write_text(json.dumps({"rules": "experiments/heroes3.py", "tournaments": found},
                                       indent=None, separators=(",", ":")) + "\n")
 

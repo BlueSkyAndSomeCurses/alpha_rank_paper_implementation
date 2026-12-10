@@ -12,12 +12,14 @@ from experiments.minecraft import ALPHA, M
 from experiments.minecraft_figures import payoff_figure, ranking_figure, sweep_figure
 
 
-MAIN = ("towns-2w", "tactics")
+MAIN = ("towns-2w", "tactics", "combined")
+TITLES = {"towns-2w": "Heroes III towns", "tactics": "Heroes III tactics",
+          "combined": "Heroes III town and tactic"}
 
 
 def main():
     """
-    Write one summary for all tournaments plus full results and figures for the main two.
+    Write one summary for all tournaments plus full results and figures for the main three.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("experiments/outputs/heroes3"))
@@ -30,7 +32,7 @@ def main():
                "tactics_by_town": tactics_by_town(args.resamples, data)}
     for name in MAIN:
         result = evaluate_tournament(name, resamples=args.resamples, data=data)
-        title = "Heroes III " + ("towns" if name.startswith("towns") else "tactics")
+        title = TITLES[name]
         summary[name] = {"compares": describe(name, data[name]), "strategies": result.names,
                          "payoffs": result.table.tolist(), "battles_per_pair": result.counts.tolist(),
                          "sink_components": result.sinks, "ranking": result.rows(),

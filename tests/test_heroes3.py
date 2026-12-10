@@ -191,11 +191,11 @@ def test_recorded_tournaments_cover_every_pair():
     recorded = study.load()["tournaments"]
     assert set(recorded) == set(study.settings())
     for name, setting in recorded.items():
-        names = TOWNS if setting["kind"] == "towns" else tuple(TACTICS)
+        names = study.strategies(setting)
         pairs = {frozenset((r["a"], r["b"])) for r in setting["records"]}
         assert len(pairs) == len(names) * (len(names) + 1) // 2
         played = sum(r["wins"] + r["draws"] + r["losses"] for r in setting["records"])
-        assert played == len(pairs) * setting["reps"] * (1 if setting["kind"] == "towns" else len(TOWNS))
+        assert played == len(pairs) * setting["reps"] * (len(TOWNS) if setting["kind"] == "tactics" else 1)
 
 
 def test_tracing_does_not_change_the_battle():

@@ -270,8 +270,8 @@ limitations, and [the Minecraft guide](minecraft/README.md) to play new matches.
 
 `experiments/heroes3.py` is our own simulator of Heroes III battles, built from the
 game's published rules and creature statistics, without heroes, spells, war machines or
-obstacles. Alpha-Rank ranks the nine town armies and eight battle tactics over 44,460
-seeded battles:
+obstacles. Alpha-Rank ranks the nine town armies, the eight battle tactics, and all 72
+town and tactic pairs over 307,260 seeded battles:
 
 ```sh
 uv run --group experiments python -m experiments.heroes3_study      # replay the battles

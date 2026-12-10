@@ -1,7 +1,7 @@
 # Alpha-Rank on Heroes of Might and Magic III
 
 This is an extension, not part of the paper. We wrote our own simulator of Heroes III
-battles and used Alpha-Rank to answer two questions:
+battles and used Alpha-Rank to answer three questions:
 
 - **Which town has the strongest army?** Castle, when both sides play the same greedy
   tactic. It ranks first at 1, 2 and 4 weeks of growth, at equal gold, and with four of
@@ -9,6 +9,9 @@ battles and used Alpha-Rank to answer two questions:
 - **Which way of playing is strongest?** Holding a defensive line around your shooters
   (`guard`) ranks first in 89% of bootstrap resamples. Waiting at the edge of the enemy's
   reach (`bait`) ranks first in most of the rest.
+- **Which town and tactic, chosen together?** No single answer: Tower with `bait`,
+  Castle with `trader` and Castle with `bait` beat each other in a cycle. Tower/`bait`
+  ranks first in 59% of resamples and Castle/`trader` in 41%.
 
 The simulator follows the published rules but leaves out heroes, spells, war machines and
 obstacles. Results describe this simplified game, not tournament play.
@@ -93,8 +96,8 @@ splash would hurt their own side more than the enemy.
 
 A win scores 1, a draw 0.5, and a loss 0. Every pair of strategies, including a strategy
 with itself, fought the same number of battles, half with each side attacking. Every
-battle has its own seed, so `python -m experiments.heroes3_study` reproduces the 44,460
-recorded battles exactly; this takes about a minute on 18 cores. Win, draw and loss counts
+battle has its own seed, so `python -m experiments.heroes3_study` reproduces the 307,260
+recorded battles exactly; this takes about five minutes on 18 cores. Win, draw and loss counts
 are in `experiments/fixtures/heroes3_battles.json`.
 
 Rankings use single-population Alpha-Rank with alpha=100 and m=50, as for the
@@ -206,10 +209,48 @@ The best tactic depends on the army:
 With only 40 battles per pair, five of the nine armies end in a cycle of four or five
 tactics rather than a single winner.
 
+## Town and tactic together
+
+The tournaments above change one thing at a time: the army with both sides on the same
+tactic, or the tactic with both sides on the same army. Here each side chooses both. Each
+of the 72 strategies is one town's 2-week army played with one tactic, such as
+`Castle/trader`. Every pair fought 100 battles, 262,800 in total.
+
+| Strategy | Mean score | Alpha-Rank | 95% interval | Ranked first |
+| --- | --- | --- | --- | --- |
+| Tower/`bait` | 0.95 | 0.35 | 0.22 to 0.35 | 59% |
+| Castle/`trader` | 0.94 | 0.30 | 0.29 to 0.46 | 41% |
+| Tower/`guard` | 0.91 | 0.06 | 0.05 to 0.08 | 0% |
+| Castle/`bait` | 0.89 | 0.05 | 0.05 to 0.09 | 0% |
+| Castle/`guard` | 0.84 | 0.05 | 0.01 to 0.06 | 0% |
+| Tower/`trader` | 0.90 | 0.05 | 0.03 to 0.06 | 0% |
+
+**The top is a cycle of mixed choices.** Castle/`trader` beats Tower/`bait` (0.70),
+Castle/`bait` beats Castle/`trader` (0.64), and Tower/`bait` beats Castle/`bait` (0.80).
+This extends the mirror tournaments: when both sides attack Castle wins, when both wait
+Tower wins, and an attacking Castle beats a waiting Tower. Castle/`trader` is the only
+strategy that beats Tower/`bait`. The two leaders are not separated by the data: their
+intervals overlap and each ranks first in a large share of resamples.
+
+**The winner depends on alpha.** Castle/`trader` leads from alpha 0.2 to 20, with 0.35 to
+0.51 of the mass. Tower/`bait` moves ahead only near alpha=100.
+
+**One sink holds 62 of the 72 strategies;** only the nine `random` strategies and
+Necropolis/`hunter` are outside it. Chains of narrow wins connect almost every strategy
+to every other. The sink alone therefore says little here, but the mass is concentrated:
+the three strategies of the cycle hold 0.70 of it.
+
+**The best tactic depends on the army.** By mean score: Castle `trader` 0.94, Tower `bait`
+0.95, Conflux `trader` 0.81, Dungeon `bait` 0.66, Stronghold `bait` 0.64, Fortress `focus`
+0.61, Rampart `trader` 0.59, Inferno `trader` 0.44, Necropolis `guard` 0.32. Averaged over
+the nine armies, `bait` (0.64), `trader` (0.63), `guard` (0.61) and `rush` (0.60) are close.
+`guard` leads the mirror-army tournament but not this one.
+
 ## Reproduce
 
 ```sh
 uv run --group experiments python -m experiments.heroes3_study      # replay all battles
+uv run --group experiments python -m experiments.heroes3_study --only combined  # one tournament
 uv run --group experiments python -m experiments.evaluate_heroes3   # rankings and figures
 uv run --group experiments marimo edit experiments/10_heroes3.py
 ```
