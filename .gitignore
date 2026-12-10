@@ -12,3 +12,4 @@ paper_review/main.*
 !paper_review/main.tex
 minecraft/node_modules/
 minecraft/runtime/
+results/
